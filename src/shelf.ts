@@ -21,6 +21,8 @@ export interface Thing {
   tags?: string[]
   /** The year it began. The archive goes by it, newest first. */
   from?: number
+  /** The year it ended. */
+  to?: number
   /** Where it leads, if it is only listed and has no page here. */
   href?: string
   /** Its letter on the front page, if that isn't the first one of its name. */

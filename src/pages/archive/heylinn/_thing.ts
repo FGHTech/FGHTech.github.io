@@ -7,6 +7,7 @@ export default {
   href: 'https://heylinn.se',
   tags: ['E-commerce'],
   from: 2021,
+  to: 2026,
   color: '#a62d30',
   ink: '#fff',
   picture,

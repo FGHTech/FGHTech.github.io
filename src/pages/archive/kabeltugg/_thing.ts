@@ -6,6 +6,7 @@ export default {
   line: 'Small animals that bit onto charging cables and protected them. No longer sold.',
   tags: ['E-commerce'],
   from: 2019,
+  to: 2024,
   color: '#ee9a9a',
   ink: '#111',
   picture,
