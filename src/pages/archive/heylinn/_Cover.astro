@@ -2,6 +2,7 @@
 // Heylinn is only listed: it has no page here, and its logo is not used.
 import LinkCard from '../../../shared/LinkCard.astro'
 import thing from './_thing'
+// The figures are public: revenue as in the annual report for 2025, years as in the company register.
 // The picture heylinn.se has for shared links to its nail polish, cropped.
 import share from './_media/share.jpg'
 ---
@@ -10,6 +11,16 @@ import share from './_media/share.jpg'
   <div>
     <h2>{thing.name}</h2>
     <p>{thing.line} An earlier FGHTech project.</p>
+    <dl>
+      <div>
+        <dt>Our years</dt>
+        <dd>2021–2026</dd>
+      </div>
+      <div>
+        <dt>Revenue 2025</dt>
+        <dd>SEK 11.7 million</dd>
+      </div>
+    </dl>
   </div>
   <LinkCard href={thing.href} picture={share} title={thing.name} place="heylinn.se" lang="sv" />
 </section>
@@ -35,5 +46,22 @@ import share from './_media/share.jpg'
     margin: 0.7em 0 0;
     font-size: clamp(18px, 1.7vw, 26px);
     line-height: 1.25;
+  }
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px clamp(28px, 4vw, 64px);
+    margin: clamp(22px, 2.4vw, 38px) 0 0;
+  }
+  dt {
+    color: var(--quiet);
+    font-size: 16px;
+  }
+  dd {
+    margin: 0;
+    font-size: clamp(24px, 2.6vw, 42px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
   }
 </style>
