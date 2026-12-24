@@ -4,6 +4,7 @@ import '@fontsource-variable/fredoka/wght.css'
 import { Image } from 'astro:assets'
 import Head from '../../../shared/Head.astro'
 import Fgh from '../../../shared/Fgh.astro'
+import Cable from './_Cable.astro'
 import fox from './_media/fox.svg'
 import plug from './_media/plug.svg'
 import word from './_media/word.svg'
@@ -13,12 +14,15 @@ import crocodile from './_media/crocodile.webp'
 import dog from './_media/dog.webp'
 import shark from './_media/shark.webp'
 import tiger from './_media/tiger.webp'
+import thanks from './_media/thanks.webp'
 
-const animals = [
-  { name: 'crocodile', picture: crocodile },
-  { name: 'dog', picture: dog },
-  { name: 'tiger', picture: tiger },
-  { name: 'shark', picture: shark },
+// Where each animal has its mouth, and which way its cable leaves.
+type Animal = { name: string; picture: ImageMetadata; mouth: [number, number]; turn: number; way: string }
+const animals: Animal[] = [
+  { name: 'crocodile', picture: crocodile, mouth: [246, 408], turn: 17, way: 'M640 330C860 270 1010 230 1030 40S1010-400 1200-700' },
+  { name: 'dog', picture: dog, mouth: [232, 402], turn: 17, way: 'M640 320C900 250 1010 330 1130 340S1500 200 2600 260' },
+  { name: 'tiger', picture: tiger, mouth: [244, 420], turn: 16, way: 'M640 320C900 240 1150 270 1150 460S1050 900 1190 1300' },
+  { name: 'shark', picture: shark, mouth: [268, 502], turn: 18, way: 'M600 380C840 300 960 230 1090 250S1400 420 2600 340' },
 ]
 ---
 
@@ -50,16 +54,21 @@ const animals = [
       </header>
       <ul aria-label="Four of the animals">
         {
-          animals.map(({ name, picture }) => (
+          animals.map(({ name, picture, ...cable }) => (
             <li class={name}>
               <div>
-                <Image src={picture} alt={`A ${name} with its mouth open around a cable`} widths={[420, picture.width]} sizes="(max-width: 700px) 70vw, 400px" />
-                <i />
+                <Cable width={picture.width} height={picture.height} {...cable}>
+                  <Image src={picture} alt={`A ${name} with the plug of a charging cable sticking out of its mouth`} widths={[420, picture.width]} sizes="(max-width: 700px) 70vw, 400px" />
+                </Cable>
               </div>
             </li>
           ))
         }
       </ul>
+      <section>
+        <Image class="thanks" src={thanks} alt="A drawn dog with spots, saying “Tack!”, thank you" widths={[480, thanks.width]} sizes="(max-width: 700px) 84vw, 44vw" />
+        <h2>10% of the profits went to homeless dogs.</h2>
+      </section>
     </main>
     <footer>
       <p>Kabeltugg is no longer running.</p>
@@ -166,38 +175,31 @@ const animals = [
     width: min(400px, 70%);
   }
   li :global(img) {
+    position: relative;
     display: block;
     width: 100%;
     height: auto;
   }
-  /* The cable, from the edge of the page into the mouth. */
-  i {
-    position: absolute;
-    right: calc(100% - var(--x));
-    top: var(--y);
-    width: 100vw;
-    height: 9%;
-    border-radius: 0 6px 6px 0;
-    background: linear-gradient(#fff 20%, #f1f1f1 55%, #b9bcc0);
-    transform: translateY(-50%) rotate(-9deg);
-    transform-origin: 100% 50%;
-    mask: linear-gradient(to left, transparent, #000 34px);
+  section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 6vw, 110px);
+    padding: clamp(48px, 8vw, 140px) clamp(18px, 6vw, 110px);
+    background: #fff;
   }
-  .crocodile {
-    --x: 34%;
-    --y: 66%;
+  .thanks {
+    display: block;
+    width: 100%;
+    height: auto;
   }
-  .dog {
-    --x: 27%;
-    --y: 72%;
-  }
-  .tiger {
-    --x: 30%;
-    --y: 70%;
-  }
-  .shark {
-    --x: 35%;
-    --y: 75%;
+  h2 {
+    max-width: 14ch;
+    font-size: clamp(32px, 4.4vw, 76px);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   footer {
@@ -229,8 +231,13 @@ const animals = [
     }
   }
   @media (max-width: 700px) {
-    ul {
+    ul,
+    section {
       grid-template-columns: 1fr;
+    }
+    /* So that no two of the same colour meet. */
+    .tiger {
+      order: 1;
     }
   }
   @media (prefers-reduced-motion: reduce) {

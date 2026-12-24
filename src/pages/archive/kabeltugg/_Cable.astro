@@ -1,0 +1,63 @@
+---
+// The charging cable of one animal, drawn in the measures of its picture: the
+// plug comes out of the mouth, the cable leaves at the back, behind the animal.
+interface Props {
+  width: number
+  height: number
+  // The middle of the mouth, and how far the plug points down from there.
+  mouth: [number, number]
+  turn: number
+  // The way of the cable, from inside the body and out of the picture.
+  way: string
+}
+const { width, height, mouth, turn, way } = Astro.props
+const box = `0 0 ${width} ${height}`
+---
+
+<svg class="cable" viewBox={box} aria-hidden="true">
+  <path d={way} stroke="#a9adb3" stroke-width="36"></path>
+  <path d={way} stroke="#eceef0" stroke-width="30" transform="translate(-1 -2)"></path>
+  <path d={way} stroke="#fff" stroke-width="14" transform="translate(-3 -6)"></path>
+</svg>
+<slot />
+<svg class="plug" viewBox={box} aria-hidden="true">
+  <defs>
+    <linearGradient id="kt-white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"></stop>
+      <stop offset=".5" stop-color="#f7f7f8"></stop>
+      <stop offset="1" stop-color="#b4b8be"></stop>
+    </linearGradient>
+    <linearGradient id="kt-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1f2f3"></stop>
+      <stop offset=".45" stop-color="#c3c6ca"></stop>
+      <stop offset="1" stop-color="#8f949b"></stop>
+    </linearGradient>
+    <linearGradient id="kt-fade">
+      <stop offset=".72" stop-color="#fff"></stop>
+      <stop offset="1" stop-color="#000"></stop>
+    </linearGradient>
+    <mask id="kt-in" maskUnits="userSpaceOnUse" x="-260" y="-80" width="300" height="160">
+      <rect x="-260" y="-80" width="300" height="160" fill="url(#kt-fade)"></rect>
+    </mask>
+  </defs>
+  <g transform={`translate(${mouth.join(' ')}) rotate(${-turn})`} mask="url(#kt-in)">
+    <rect x="-206" y="-24" width="80" height="62" rx="11" fill="#6f747b"></rect>
+    <rect x="-208" y="-33" width="80" height="62" rx="11" fill="url(#kt-metal)"></rect>
+    <rect x="-198" y="-26" width="40" height="48" rx="8" fill="#f4f1ea"></rect>
+    <path d="M-191-20h26M-191-14h26M-191-8h26M-191-2h26M-191 4h26M-191 10h26M-191 16h26" stroke="#b08d3e" stroke-width="3.4"
+    ></path>
+    <rect x="-142" y="-43" width="190" height="88" rx="13" fill="url(#kt-white)"></rect>
+  </g>
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    pointer-events: none;
+  }
+</style>
