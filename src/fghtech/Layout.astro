@@ -10,8 +10,11 @@ interface Props {
   title: string
   description: string
   noindex?: boolean
+  /** On the front page the name is the heading. */
+  front?: boolean
 }
-const { title, description, noindex } = Astro.props
+const { title, description, noindex, front } = Astro.props
+const Name = front ? 'h1' : Fragment
 ---
 
 <!doctype html>
@@ -29,6 +32,9 @@ const { title, description, noindex } = Astro.props
     />
   </head>
   <body data-brand="fghtech">
+    <header>
+      <Name><Fgh size={24} label={front ? 'FGHTech' : 'FGHTech, front page'} tech /></Name>
+    </header>
     <slot />
     <footer>
       <Fgh size={22} label="FGHTech, front page" />
@@ -45,6 +51,7 @@ const { title, description, noindex } = Astro.props
     --quiet: light-dark(#5d615c, #a0a49e);
     --line: light-dark(#c3c6c0, #393c38);
     --gap: clamp(16px, 2vw, 28px);
+    --name: calc(44px + var(--gap) * 0.8);
   }
   * {
     box-sizing: border-box;
@@ -68,6 +75,15 @@ const { title, description, noindex } = Astro.props
   }
 </style>
 <style>
+  header {
+    display: flex;
+    align-items: center;
+    height: var(--name);
+    padding-inline: var(--gap);
+  }
+  h1 {
+    line-height: 0;
+  }
   footer {
     display: flex;
     justify-content: space-between;

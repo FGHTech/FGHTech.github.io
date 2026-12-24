@@ -1,15 +1,23 @@
 ---
 // The one thing every brand carries: the FGH mark, in that page's own text colour, linking home.
+// With `tech` it is the whole name: the same blocks, with a lighter Tech after them. 24 is its sharpest size.
 interface Props {
   size?: number
   label?: string
+  tech?: boolean
 }
-const { size = 18, label = 'FGHTech' } = Astro.props
+const { size = 18, label = 'FGHTech', tech = false } = Astro.props
+const wide = tech ? 84 : 41
 ---
 
 <a href="/" aria-label={label}>
-  <svg viewBox="0 0 41 16" height={size} width={(size * 41) / 16} aria-hidden="true" fill="currentColor">
+  <svg viewBox={`0 0 ${wide} 16`} height={size} width={(size * wide) / 16} aria-hidden="true" fill="currentColor">
     <path d="M0 0h11v3.5H3.5v3H9V10H3.5v6H0zM13 0h13v3.5h-9.500v9h6V10H19V6.500h7V16H13zM28 0h3.500v6.250h6V0H41v16h-3.500V9.750h-6V16H28z"></path>
+    {
+      tech && (
+        <path fill-rule="evenodd" d="M43.333 0L54 0L54 1.333L49.333 1.333L49.333 16L48 16L48 1.333L43.333 1.333zM53.333 5.333L62 5.333L62 11.333L54.667 11.333L54.667 14.667L62 14.667L62 16L53.333 16zM54.667 6.667L54.667 10L60.667 10L60.667 6.667zM64.667 5.333L72.667 5.333L72.667 6.667L66 6.667L66 14.667L72.667 14.667L72.667 16L64.667 16zM75.333 0L76.667 0L76.667 5.333L84 5.333L84 16L82.667 16L82.667 6.667L76.667 6.667L76.667 16L75.333 16z" />
+      )
+    }
   </svg>
 </a>
 

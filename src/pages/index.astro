@@ -6,10 +6,9 @@ import { areas, things } from '../shelf'
 const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
 ---
 
-<Layout title="FGHTech" description="FGHTech builds apps and brands.">
+<Layout title="FGHTech" description="FGHTech builds apps and brands." front>
   <main>
     <div class="first">
-      <h1>FGHTech</h1>
       <Alphabet />
       <ul>
         {
@@ -30,15 +29,8 @@ const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
   .first {
     display: flex;
     flex-direction: column;
-    height: 100svh;
-    min-height: 400px;
-  }
-  h1 {
-    padding: calc(var(--gap) * 0.8) var(--gap);
-    font-size: 22px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    height: calc(100svh - var(--name));
+    min-height: 340px;
   }
   ul {
     display: grid;
