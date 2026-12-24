@@ -153,11 +153,12 @@ const included = [
     background: var(--green);
     color: #fff;
   }
+  /* A little too tall, as the film has a strip of noise along its lower edge. */
   video {
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 100%;
+    height: 105%;
     object-fit: cover;
     filter: brightness(0.66);
   }

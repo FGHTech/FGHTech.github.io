@@ -33,7 +33,8 @@ const { href } = Astro.props
     position: absolute;
     inset: 0;
     width: 100%;
-    height: 100%;
+    /* The film has a strip of noise along its lower edge. */
+    height: 105%;
     object-fit: cover;
     object-position: 60% 50%;
     filter: brightness(0.68);
