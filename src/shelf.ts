@@ -17,8 +17,10 @@ export interface Thing {
   name: string
   /** One true sentence. */
   line: string
-  /** Things with the same category stand together under it on the area's page. */
-  category?: string
+  /** What it is, for its cover to show: "E-commerce". */
+  tags?: string[]
+  /** The year it began. The archive goes by it, newest first. */
+  from?: number
   /** Where it leads, if it is only listed and has no page here. */
   href?: string
   /** Its letter on the front page, if that isn't the first one of its name. */
@@ -61,9 +63,11 @@ const all = Object.entries(thingFiles)
 /** What the front page shows. */
 export const things = all.filter((thing) => !thing.archived)
 
+const archive = all.filter((thing) => thing.archived).sort((a, b) => (b.from ?? 0) - (a.from ?? 0))
+
 export const areas = Object.entries(areaFiles)
   .map(([file, area]) => {
     const slug = file.split('/')[3]
-    return { ...area, slug, href: `/${slug}/`, things: all.filter((thing) => (thing.archived ? 'archive' : thing.area) === slug) }
+    return { ...area, slug, href: `/${slug}/`, things: slug === 'archive' ? archive : things.filter((thing) => thing.area === slug) }
   })
   .sort((a, b) => a.order - b.order)

@@ -4,7 +4,8 @@ import picture from './_media/share.jpg'
 export default {
   name: 'Kabeltugg',
   line: 'Small animals that bit onto charging cables and protected them. No longer sold.',
-  category: 'E-commerce',
+  tags: ['E-commerce'],
+  from: 2019,
   color: '#ee9a9a',
   ink: '#111',
   picture,

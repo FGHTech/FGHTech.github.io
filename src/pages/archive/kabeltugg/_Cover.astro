@@ -1,6 +1,8 @@
 ---
 // How Kabeltugg looks on FGHTech's own pages. It is in the archive, so it is smaller than the running ones.
 import '@fontsource-variable/fredoka/wght.css'
+import Tags from '../../../shared/Tags.astro'
+import thing from './_thing'
 import fox from './_media/fox.svg'
 import word from './_media/word.svg'
 interface Props {
@@ -12,8 +14,9 @@ const { href } = Astro.props
 <a class="cover" href={href}>
   <img class="fox" src={fox.src} alt="" width="313" height="624" loading="lazy" />
   <div>
+    <Tags tags={thing.tags} />
     <h2><img src={word.src} alt="Kabeltugg" width="881" height="171" loading="lazy" /></h2>
-    <p>Cable protectors. No longer sold.</p>
+    <p>Cable protectors, from {thing.from}. No longer sold.</p>
   </div>
 </a>
 
@@ -27,6 +30,9 @@ const { href } = Astro.props
     background: #ee9a9a;
     color: #111;
     text-decoration: none;
+  }
+  .cover > div {
+    font-family: 'Fredoka Variable', sans-serif;
   }
   .fox {
     width: clamp(110px, 17vw, 300px);

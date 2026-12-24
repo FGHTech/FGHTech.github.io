@@ -32,11 +32,11 @@ Make a folder in an area, for example `src/pages/brands/example/`:
 - `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file. If the thing has a place of its own to go to, end the page with `src/shared/LinkCard.astro`.
 - `_Cover.astro` (optional): how it looks on FGHTech's own pages. Only use Astro's scoped styles here.
 
-Nothing outside the folder changes. Things with the same `category` stand together under it on the area's page. To take the thing away, delete the folder. A thing that should only be listed gets an `href` in its `_thing.ts` and no `index.astro`.
+Nothing outside the folder changes. To take the thing away, delete the folder. A thing that should only be listed gets an `href` in its `_thing.ts` and no `index.astro`.
 
 ### The archive
 
-What has ended goes in `src/pages/archive/`. It shows on the Archive page and leaves the front page. If its address is already out in the world, leave the folder where it is and set `archived: true` in its `_thing.ts` instead: that moves it to the archive without changing the address.
+What has ended goes in `src/pages/archive/`. It shows on the Archive page and leaves the front page. If its address is already out in the world, leave the folder where it is and set `archived: true` in its `_thing.ts` instead: that moves it to the archive without changing the address. The archive goes by the year in `from`, newest first, and `tags` say what each thing was.
 
 ### A new area
 

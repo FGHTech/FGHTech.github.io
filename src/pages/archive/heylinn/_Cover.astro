@@ -1,6 +1,7 @@
 ---
 // Heylinn is only listed: it has no page here, and its logo is not used.
 import LinkCard from '../../../shared/LinkCard.astro'
+import Tags from '../../../shared/Tags.astro'
 import thing from './_thing'
 // The figures are public: revenue as in the annual report for 2025, years as in the company register.
 // The picture heylinn.se has for shared links to its nail polish, cropped.
@@ -9,6 +10,7 @@ import share from './_media/share.jpg'
 
 <section>
   <div>
+    <Tags tags={thing.tags} />
     <h2>{thing.name}</h2>
     <p>{thing.line} An earlier FGHTech project.</p>
     <dl>
