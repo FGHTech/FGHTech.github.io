@@ -91,7 +91,7 @@ const drop = Math.round(count * 0.55)
         <h2>It finds its way back.</h2>
         <p>
           Walk off with the camera and the connection drops. The app looks for the camera, connects by itself and carries on
-          with the photo it was at.
+          with the photo it was at. <small>The transfer shown here is shortened.</small>
         </p>
       </div>
     </section>
@@ -257,6 +257,7 @@ const drop = Math.round(count * 0.55)
   /* First screen */
   .hero {
     position: relative;
+    isolation: isolate;
     height: 100svh;
     min-height: 340px;
     overflow: hidden;
@@ -348,6 +349,7 @@ const drop = Math.round(count * 0.55)
   /* 1.4 s */
   .speed {
     position: relative;
+    isolation: isolate;
     height: 100svh;
     min-height: 340px;
     overflow: hidden;
@@ -545,6 +547,13 @@ const drop = Math.round(count * 0.55)
     font-size: clamp(20px, 1.7vw, 27px);
     line-height: 1.25;
     letter-spacing: -0.02em;
+  }
+
+  .back small {
+    display: block;
+    margin-top: 14px;
+    font-size: 15px;
+    letter-spacing: 0;
   }
 
   .film video {
