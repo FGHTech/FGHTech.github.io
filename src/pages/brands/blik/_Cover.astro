@@ -1,0 +1,59 @@
+---
+// How Blik looks on FGHTech's own pages. It looks up when it is pointed at.
+import '@fontsource/instrument-serif/400.css'
+import Lashes from './_Lashes.astro'
+import word from './_media/word.svg'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+---
+
+<a class="cover" href={href}>
+  <h2><img src={word.src} alt="Blik" width={word.width} height={word.height} loading="lazy" /></h2>
+  <Lashes sizes="42vw" />
+  <p>Danish for glance.</p>
+</a>
+
+<style>
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: clamp(560px, 62vw, 1100px);
+    padding: clamp(18px, 2.5vw, 40px);
+    background: linear-gradient(#b9b9be, #ededef 62%, #d3d3d7);
+    color: #0e0e0e;
+    text-decoration: none;
+  }
+  .cover:hover {
+    --open: -1;
+  }
+  h2,
+  p {
+    margin: 0;
+  }
+  h2 {
+    line-height: 0;
+  }
+  h2 img {
+    width: clamp(130px, 15vw, 270px);
+    height: auto;
+  }
+  p {
+    font: 400 clamp(56px, 9.4vw, 170px) / 0.9 'Instrument Serif', serif;
+    letter-spacing: -0.03em;
+  }
+  @media (max-width: 700px) {
+    .cover {
+      overflow: hidden;
+    }
+    .cover :global(.lashes) {
+      margin-inline: -20%;
+    }
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
+  }
+</style>

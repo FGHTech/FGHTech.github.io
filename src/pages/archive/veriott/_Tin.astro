@@ -1,0 +1,43 @@
+---
+// The tin, in two parts so that it slides open. --shut says how far the lid is from fully open: 0% is open, 30% is shut.
+import { Image } from 'astro:assets'
+import lid from './_media/lid.webp'
+import tray from './_media/tray.webp'
+interface Props {
+  sizes: string
+}
+const { sizes } = Astro.props
+---
+
+<div class="tin" role="img" aria-label="A black Veriott tin that slides open, with white wax inside">
+  <Image class="tray" src={tray} alt="" widths={[360, 720]} {sizes} loading="eager" />
+  <Image class="lid" src={lid} alt="" widths={[360, 720]} {sizes} loading="eager" />
+</div>
+
+<style>
+  .tin {
+    position: relative;
+    aspect-ratio: 720 / 1636;
+    filter: drop-shadow(0 1.4vw 1.6vw rgb(60 50 30 / 0.35));
+  }
+  .tin :global(img) {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: auto;
+  }
+  .tray {
+    bottom: 0;
+  }
+  .lid {
+    top: 0;
+    translate: 0 var(--shut, 0%);
+    filter: drop-shadow(0 0.3vw 0.3vw rgb(0 0 0 / 0.3));
+    transition: translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lid {
+      transition: none;
+    }
+  }
+</style>

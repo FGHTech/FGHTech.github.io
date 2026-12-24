@@ -1,22 +1,26 @@
 ---
-// Veriott is only listed: it has no page here, and its web shop is closed. The ground is the colour of the wax.
-import { Image } from 'astro:assets'
+// How Veriott looks on FGHTech's own pages. The ground is the colour of the wax.
 import Tags from '../../../shared/Tags.astro'
+import Tin from './_Tin.astro'
 import thing from './_thing'
 import word from './_media/word.svg'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
 ---
 
-<section>
+<a class="cover" href={href}>
   <div>
     <Tags tags={thing.tags} />
     <h2><img src={word.src} alt="Veriott" width={word.width} height={word.height} loading="lazy" /></h2>
     <p>{thing.line} {thing.from}–{thing.to}.</p>
   </div>
-  <Image class="tin" src={thing.picture} alt="A black Veriott tin, half open, with white wax inside" widths={[360, 720]} sizes="(max-width: 700px) 40vw, 330px" />
-</section>
+  <div class="tin"><Tin sizes="(max-width: 700px) 40vw, 330px" /></div>
+</a>
 
 <style>
-  section {
+  .cover {
     position: relative;
     display: flex;
     align-items: end;
@@ -25,6 +29,7 @@ import word from './_media/word.svg'
     padding: clamp(28px, 3.4vw, 56px) clamp(18px, 2.5vw, 40px);
     background: #e4e1da;
     color: #111;
+    text-decoration: none;
   }
   h2 {
     margin: 0;
@@ -46,13 +51,18 @@ import word from './_media/word.svg'
     top: 50%;
     right: 9vw;
     width: min(17vw, 330px);
-    height: auto;
     rotate: 14deg;
     translate: 0 -50%;
-    filter: drop-shadow(0 1.4vw 1.6vw rgb(60 50 30 / 0.35));
+    --shut: 15%;
+  }
+  .cover:hover .tin {
+    --shut: 0%;
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
   }
   @media (max-width: 700px) {
-    section {
+    .cover {
       min-height: 0;
       padding-top: 84vw;
     }

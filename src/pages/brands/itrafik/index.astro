@@ -1,0 +1,220 @@
+---
+// A short page about iTRAFIK, in iTRAFIK's own look. The service itself, and everything that can change, is on
+// itrafik.nu. What is said here has to agree with what is said there.
+import '@fontsource-variable/geist/wght.css'
+import '@fontsource-variable/geist-mono/wght.css'
+import { Image } from 'astro:assets'
+import Head from '../../../shared/Head.astro'
+import Fgh from '../../../shared/Fgh.astro'
+import LinkCard from '../../../shared/LinkCard.astro'
+import car from './_media/car.webp'
+import icon from './_media/icon.svg'
+// itrafik.nu has no picture of its own for shared links yet, so its card shows this one too.
+import share from './_media/share.jpg'
+
+const stars = Array.from({ length: 12 }, (_, i) => [50 + 36 * Math.sin((i * Math.PI) / 6), 50 - 36 * Math.cos((i * Math.PI) / 6)])
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="iTRAFIK – Car inspection without the hassle"
+      description="iTRAFIK tells car owners in Sweden when their car is due for inspection, finds a free time nearby or sends a reminder."
+      {share}
+      shareAlt="iTRAFIK: Car inspection without the hassle"
+      {icon}
+      siteName="iTRAFIK"
+      themeColor="#2d6587"
+    />
+  </head>
+  <body data-brand="itrafik">
+    <main>
+      <header>
+        <Image src={car} alt="" widths={[1020]} loading="eager" />
+        <p class="word">iTRAFIK<span>.</span></p>
+        <h1>Car inspection without the hassle.</h1>
+      </header>
+
+      <section class="start">
+        <div class="plate" role="img" aria-label="A Swedish number plate, ABC 123">
+          <div>
+            <svg viewBox="0 0 100 100" aria-hidden="true">{stars.map(([x, y]) => <circle cx={x} cy={y} r="5.5" />)}</svg>
+            <span>S</span>
+          </div>
+          <b>ABC 123</b>
+        </div>
+        <h2>It starts with the number plate. iTRAFIK looks up the car and shows the last day for its next inspection.</h2>
+      </section>
+
+      <section class="ways">
+        <div>
+          <h3>Book</h3>
+          <p>Finds a free time near home or work, at Besikta, Bilprovningen, DEKRA or Opus.</p>
+        </div>
+        <div>
+          <h3>Or be reminded</h3>
+          <p>Keeps an eye on the car and sends a text message well before the last day.</p>
+        </div>
+      </section>
+
+      <div class="out">
+        <LinkCard href="https://itrafik.nu" picture={share} title="iTRAFIK | Bilbesiktning utan krångel" place="itrafik.nu" lang="sv" />
+      </div>
+    </main>
+    <footer>
+      <p>Moonway AB</p>
+      <p class="by">From <Fgh size={16} /></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+  }
+  body {
+    background: #fff;
+    color: #111214;
+    font: 400 18px/1.45 'Geist Variable', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>
+<style>
+  main {
+    --pad: clamp(18px, 2.5vw, 40px);
+  }
+  header {
+    position: relative;
+    height: 100svh;
+    min-height: 560px;
+    max-height: 1300px;
+    padding: var(--pad);
+    overflow: hidden;
+    background: #2d6587;
+    color: #fff;
+  }
+  header :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 100%;
+  }
+  .word {
+    position: relative;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .word span {
+    color: #8fc3ff;
+  }
+  h1 {
+    position: relative;
+    max-width: 10ch;
+    margin-top: clamp(20px, 3.4svh, 44px);
+    font-size: clamp(min(46px, 11.6vw), min(7vw, 12.5svh), 130px);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+  }
+
+  .start {
+    padding: clamp(18px, 2.5vw, 40px) var(--pad) 0;
+  }
+  .plate {
+    container-type: inline-size;
+    display: flex;
+    overflow: hidden;
+    border: clamp(3px, 0.45vw, 8px) solid #111214;
+    border-radius: clamp(12px, 2vw, 36px);
+  }
+  .plate div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    width: 10.4%;
+    padding-block: 1.4cqi;
+    background: #0033a0;
+    color: #fff;
+  }
+  .plate svg {
+    width: 72%;
+    fill: #ffd500;
+  }
+  .plate span {
+    font-size: 5.6cqi;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .plate b {
+    flex: 1;
+    font: 600 19.6cqi / 1.18 'Geist Mono Variable', monospace;
+    letter-spacing: 0.01em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  h2 {
+    max-width: 25ch;
+    padding-block: clamp(28px, 4vw, 64px) clamp(48px, 8vw, 130px);
+    font-size: clamp(28px, 4.2vw, 74px);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: pretty;
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px var(--pad);
+    padding: clamp(32px, 5vw, 80px) var(--pad) clamp(48px, 8vw, 130px);
+    background: #1f5677;
+    color: #fff;
+  }
+  h3 {
+    font-size: clamp(44px, 6.6vw, 116px);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+  }
+  .ways p {
+    max-width: 28ch;
+    margin-top: 0.8em;
+    font-size: clamp(19px, 1.8vw, 28px);
+    line-height: 1.3;
+  }
+  .out {
+    display: grid;
+    justify-items: center;
+    padding: clamp(40px, 6vw, 90px) 20px 0;
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(40px, 6vw, 90px) clamp(18px, 2.5vw, 40px) clamp(18px, 2.5vw, 40px);
+  }
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  @media (max-width: 700px) {
+    header :global(img) {
+      object-position: 88% 100%;
+    }
+    .ways {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

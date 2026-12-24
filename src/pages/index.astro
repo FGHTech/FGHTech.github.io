@@ -4,7 +4,7 @@ import Alphabet from '../fghtech/Alphabet.astro'
 import { areas, things } from '../shelf'
 ---
 
-<Layout title="FGHTech" description="FGHTech builds apps and owns brands.">
+<Layout title="FGHTech" description="FGHTech builds apps and brands.">
   <main>
     <div class="first">
       <h1>FGHTech</h1>
@@ -20,7 +20,7 @@ import { areas, things } from '../shelf'
       </ul>
     </div>
     {things.map(({ Cover, href }) => Cover && <Cover href={href} />)}
-    <p class="last">We build apps and own brands.</p>
+    <p class="last">We build apps and brands.</p>
   </main>
 </Layout>
 
