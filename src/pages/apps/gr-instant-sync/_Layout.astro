@@ -1,0 +1,136 @@
+---
+// GR Instant Sync's own site: red, black, warm white, and big tight type.
+// Apple devices show it in San Francisco, like the app. Others get Inter.
+import '@fontsource-variable/inter/wght.css'
+import Head from '../../../shared/Head.astro'
+import Fgh from '../../../shared/Fgh.astro'
+import icon from './_media/icon.png'
+import share from './_media/share.jpg'
+
+interface Props {
+  title: string
+  description: string
+  themeColor?: string | { light: string; dark: string }
+}
+const { title, description, themeColor = '#df4730' } = Astro.props
+const home = '/apps/gr-instant-sync/'
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      {title}
+      {description}
+      {themeColor}
+      {share}
+      shareAlt="GR Instant Sync, and the camera it is made for, on red"
+      {icon}
+      siteName="GR Instant Sync"
+    />
+  </head>
+  <body data-brand="gr-instant-sync">
+    <slot />
+    <footer>
+      <nav aria-label="GR Instant Sync">
+        <a href={home}>GR Instant Sync</a>
+        <a href={`${home}support/`}>Support</a>
+        <a href={`${home}privacy/`}>Privacy</a>
+      </nav>
+      <p>
+        GR Instant Sync is an independent app. It is not made by, affiliated with or endorsed by Ricoh Company, Ltd. or
+        Ricoh Imaging Company, Ltd. Ricoh and GR are trademarks of their owner, named here only to say which camera the app
+        works with. The photos are the developer’s own.
+      </p>
+      <p class="by">From <Fgh size={16} /></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --red: #df4730;
+    --black: #0d0d0d;
+    --white: #f2efea;
+    --pad: clamp(18px, 2.5vw, 40px);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+  }
+  body {
+    background: var(--black);
+    color: #fff;
+    font: 500 19px/1.4 -apple-system, 'Inter Variable', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.88;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.07em;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    border: 0;
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>
+<style>
+  footer {
+    display: grid;
+    grid-template-columns: 1fr 2fr auto;
+    gap: 24px var(--pad);
+    align-items: start;
+    padding: var(--pad);
+    background: var(--black);
+    color: #fff;
+    font-size: 15px;
+  }
+  nav {
+    display: grid;
+    justify-items: start;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  nav a {
+    padding-block: 9px;
+    text-decoration: none;
+  }
+  nav a:hover {
+    text-decoration: underline;
+  }
+  p {
+    max-width: 62ch;
+    padding-top: 12px;
+    color: #a8a5a0;
+  }
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0;
+    color: #fff;
+  }
+  @media (max-width: 800px) {
+    footer {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

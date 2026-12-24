@@ -1,0 +1,23 @@
+---
+// The one thing every brand carries: the FGH mark, in that page's own text colour, linking home.
+interface Props {
+  size?: number
+  label?: string
+}
+const { size = 18, label = 'FGHTech' } = Astro.props
+---
+
+<a href="/" aria-label={label}>
+  <svg viewBox="0 0 41 16" height={size} width={(size * 41) / 16} aria-hidden="true" fill="currentColor">
+    <path d="M0 0h11v3.5H3.5v3H9V10H3.5v6H0zM13 0h13v3.5h-9.500v9h6V10H19V6.500h7V16H13zM28 0h3.500v6.250h6V0H41v16h-3.500V9.750h-6V16H28z"></path>
+  </svg>
+</a>
+
+<style>
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+  }
+</style>

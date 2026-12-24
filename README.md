@@ -1,56 +1,60 @@
-# Shadcn Landing Page Template
+# fghtech.com
 
-## <a href="https://ui.shadcn.com/" target="_blank">Shadcn</a> + <a href="https://nextjs.org/" target="_blank">Next.js</a> + <a href="https://www.typescriptlang.org/" target="_blank">TypeScript</a> + <a href="https://tailwindcss.com/" target="_blank">Tailwind</a>.
+The website of FGHTech, made with [Astro](https://astro.build). Plain files come out of it: a page loads only its own styles, and no script unless it has one.
 
-### This is a project conversion <a href="https://github.com/leoMirandaa/shadcn-vue-landing-page" target="_blank">Shadcn-Vue</a> to NextJS
-
-![Alt text](./public/demo-img.jpg)
-
-## Sections
-
-- [x] Navbar
-- [x] Sidebar(mobile)
-- [x] Hero
-- [x] Sponsors
-- [x] Benefits
-- [x] Features
-- [x] Testimonials
-- [x] Team
-- [x] Community
-- [x] Contact
-- [x] Pricing
-- [x] Frequently Asked Questions(FAQ)
-- [x] Services
-- [x] Footer
-
-## Features
-
-- [x] Fully Responsive Design
-- [x] User Friendly Navigation
-- [x] Dark Mode
-
-## How to install
-
-1. Clone this repositoy:
-
-```bash
-git clone https://github.com/nobruf/shadcn-landing-page.git
-```
-
-2. Go into project
-
-```bash
-cd shadcn-landing-page
-```
-
-3. Install dependencies
-
-```bash
+```sh
 npm install
+npm run dev     # http://localhost:4321
+npm test        # types, build, links, and that no brand leaks into another
 ```
 
-4. Run project
+**This repository is public, and so is its history.** Nothing private goes in, not even for a moment.
 
-```bash
-npm run dev
+## How it hangs together
+
+FGHTech is black and white. Colour belongs to its things, and each thing is a site of its own.
+
 ```
+src/fghtech/                 FGHTech's own look: layout, the alphabet, icon, share picture
+src/shared/                  what all brands use: the page head, and the FGH mark that links home
+src/shelf.ts                 finds the areas and things by looking at the folders
+src/pages/<area>/            an area, such as apps
+src/pages/<area>/<thing>/    a thing in it, such as gr-instant-sync, with everything it needs
+```
+
+Files and folders that start with `_` are parts, not pages.
+
+### A new thing
+
+Make a folder in an area, for example `src/pages/companies/example/`:
+
+- `_thing.ts`: name, one line, colour and picture. With this it lights up its letter on the front page and appears on the area's page.
+- `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file.
+- `_Cover.astro` (optional): how it looks on FGHTech's own pages. Only use Astro's scoped styles here.
+
+Nothing outside the folder changes. To take the thing away, delete the folder.
+
+### A new area
+
+Make a folder with an `_area.ts`: name, what FGHTech does there, and its place in the row. The sentence shows on the front page at once. The area gets its page, and the sentence its link, when there is a thing in it. An area that wants its own look puts an `index.astro` in its folder.
+
+## GR Instant Sync
+
+Everything is in `src/pages/apps/gr-instant-sync/`.
+
+| To change | Do this |
+| --- | --- |
+| The app is in the App Store | Fill in `appStore` in `_settings.ts`. Every "Coming to the App Store" becomes a link |
+| The film | Put `film.mp4` and `film.jpg` (its first picture) in `_media/`, and turn on `film` in `_settings.ts`. Keep it under about 10 MB |
+| Store pictures | Put them in `_media/store/`. They show in the order of their names |
+| Photos | Swap files in `_media/photos/`. The big ones are picked by name in `index.astro` |
+| The camera | `_media/camera/` holds 15 pictures from front to back, 1440 × 960, made from the app's `promo/Camera.swift` (`turn`, every second picture) |
+| Icon and share picture | `_media/icon.png`, and `_media/share.jpg` at 1200 × 630 |
+
+What it says has to be true. "Built to be the fastest" and "1.4 s for a 15 MB photo, measured on a GR IV over 5 GHz" are fine, "the fastest" is not.
+
+`/gr-instant-sync-support/` on fghtech.com comes from another repository, `gr-instant-sync-support`. The App Store and the app point there, so it has to keep working, and there must be no folder with that name here.
+
+## Going live
+
+A pull request is only built and checked. What lands on `master` goes live, through GitHub Pages.

@@ -1,0 +1,77 @@
+---
+// FGHTech itself: ink on paper and nothing else. Colour always belongs to one of the things.
+import '@fontsource-variable/familjen-grotesk'
+import Head from '../shared/Head.astro'
+import Fgh from '../shared/Fgh.astro'
+import icon from './icon.svg'
+import share from './share.png'
+
+interface Props {
+  title: string
+  description: string
+  noindex?: boolean
+}
+const { title, description, noindex } = Astro.props
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      {title}
+      {description}
+      {noindex}
+      {share}
+      shareAlt="The letters F, G and H"
+      {icon}
+      siteName="FGHTech"
+      themeColor={{ light: '#f3f4f1', dark: '#101110' }}
+    />
+  </head>
+  <body data-brand="fghtech">
+    <slot />
+    <footer>
+      <Fgh size={22} label="FGHTech, front page" />
+      <p>FGHTech AB, Sweden</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color-scheme: light dark;
+    --paper: light-dark(#f3f4f1, #101110);
+    --ink: light-dark(#101110, #f3f4f1);
+    --quiet: light-dark(#5d615c, #a0a49e);
+    --line: light-dark(#c3c6c0, #393c38);
+    --gap: clamp(16px, 2vw, 28px);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 18px/1.4 'Familjen Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 0.07em;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+</style>
+<style>
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--gap);
+  }
+</style>

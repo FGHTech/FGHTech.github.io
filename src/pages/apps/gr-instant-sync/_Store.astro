@@ -1,0 +1,32 @@
+---
+// The way to the App Store, or the news that it is on its way. See _settings.ts.
+import { appStore } from './_settings'
+---
+
+{appStore ? <a href={appStore}>Get it in the App Store</a> : <p>Coming to the App Store</p>}
+
+<style>
+  a,
+  p {
+    display: inline-flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 26px;
+    border-radius: 99px;
+    background: var(--black);
+    color: #fff;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  p {
+    padding: 0;
+    background: none;
+  }
+  a:hover {
+    background: #fff;
+    color: var(--black);
+  }
+</style>
