@@ -17,6 +17,8 @@ export interface Thing {
   name: string
   /** One true sentence. */
   line: string
+  /** Where it leads, if it is only listed and has no page here. */
+  href?: string
   /** Its letter on the front page, if that isn't the first one of its name. */
   letter?: string
   /** Its own colour, and the colour of text on it. */
@@ -46,7 +48,7 @@ const all = Object.entries(thingFiles)
       ...thing,
       area,
       slug,
-      href: `/${area}/${slug}/`,
+      href: thing.href ?? `/${area}/${slug}/`,
       archived: thing.archived || area === 'archive',
       letter: (thing.letter ?? thing.name[0]).toUpperCase(),
       Cover: covers[`${folder}/_Cover.astro`],

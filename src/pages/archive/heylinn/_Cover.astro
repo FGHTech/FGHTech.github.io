@@ -1,0 +1,39 @@
+---
+// Heylinn is only listed: it has no page here, and its logo is not used.
+import LinkCard from '../../../shared/LinkCard.astro'
+import thing from './_thing'
+// The picture heylinn.se has for shared links to its nail polish, cropped.
+import share from './_media/share.jpg'
+---
+
+<section>
+  <div>
+    <h2>{thing.name}</h2>
+    <p>{thing.line} An earlier FGHTech project.</p>
+  </div>
+  <LinkCard href={thing.href} picture={share} title={thing.name} place="heylinn.se" lang="sv" />
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 40px;
+    padding: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 28px);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(44px, 8.5vw, 150px);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+  p {
+    max-width: 34ch;
+    margin: 0.7em 0 0;
+    font-size: clamp(18px, 1.7vw, 26px);
+    line-height: 1.25;
+  }
+</style>
