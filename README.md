@@ -16,7 +16,7 @@ FGHTech is black and white. Colour belongs to its things, and each thing is a si
 
 ```
 src/fghtech/                 FGHTech's own look: layout, the alphabet, icon, share picture
-src/shared/                  what all brands use: the page head, and the FGH mark that links home
+src/shared/                  what all brands use: the page head, the FGH mark that links home, and the card that links out
 src/shelf.ts                 finds the areas and things by looking at the folders
 src/pages/<area>/            an area, such as apps
 src/pages/<area>/<thing>/    a thing in it, such as gr-instant-sync, with everything it needs
@@ -29,7 +29,7 @@ Files and folders that start with `_` are parts, not pages.
 Make a folder in an area, for example `src/pages/brands/example/`:
 
 - `_thing.ts`: name, one line, colour and picture. With this it lights up its letter on the front page and appears on the area's page.
-- `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file.
+- `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file. If the thing has a place of its own to go to, end the page with `src/shared/LinkCard.astro`.
 - `_Cover.astro` (optional): how it looks on FGHTech's own pages. Only use Astro's scoped styles here.
 
 Nothing outside the folder changes. To take the thing away, delete the folder.

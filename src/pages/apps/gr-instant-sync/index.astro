@@ -3,8 +3,10 @@ import type { ImageMetadata } from 'astro'
 import { Image, getImage } from 'astro:assets'
 import Layout from './_Layout.astro'
 import Store from './_Store.astro'
+import LinkCard from '../../../shared/LinkCard.astro'
+import share from './_media/share.jpg'
 import Fgh from '../../../shared/Fgh.astro'
-import { film } from './_settings'
+import { appStore, film } from './_settings'
 
 const list = (files: Record<string, ImageMetadata>) =>
   Object.keys(files)
@@ -122,8 +124,8 @@ const drop = Math.round(count * 0.55)
     </section>
 
     <section class="end">
-      <p>For the Ricoh GR IV and the iPhone.</p>
-      <Store />
+      <p>For the Ricoh GR&nbsp;IV and&nbsp;the&nbsp;iPhone.</p>
+      <LinkCard href={appStore} picture={share} title="GR Instant Sync" place={appStore ? 'apps.apple.com' : 'Coming to the App Store'} />
     </section>
   </main>
 </Layout>
@@ -616,12 +618,13 @@ const drop = Math.round(count * 0.55)
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 40px;
-    padding: clamp(28px, 4vw, 64px) var(--pad);
-    background: var(--red);
+    gap: 28px 40px;
+    padding: clamp(40px, 6vw, 100px) var(--pad);
+    background: var(--white);
+    color: var(--black);
   }
-  .end p,
-  .end :global(p) {
+  .end p {
+    max-width: 12.5ch;
     font-size: clamp(24px, 3vw, 50px);
     font-weight: 700;
     line-height: 1.05;
