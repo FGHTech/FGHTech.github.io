@@ -7,9 +7,8 @@
 import type { ImageMetadata } from 'astro'
 
 export interface Area {
+  /** Shows on the front page: "Apps" */
   name: string
-  /** What FGHTech does there, as a sentence on the front page: "Builds apps." */
-  does: string
   /** Where it comes on the front page. */
   order: number
 }

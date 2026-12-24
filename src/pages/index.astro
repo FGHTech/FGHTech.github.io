@@ -4,7 +4,7 @@ import Alphabet from '../fghtech/Alphabet.astro'
 import { areas, things } from '../shelf'
 ---
 
-<Layout title="FGHTech" description="FGHTech owns companies, invests and builds apps.">
+<Layout title="FGHTech" description="FGHTech builds apps and owns brands.">
   <main>
     <div class="first">
       <h1>FGHTech</h1>
@@ -13,14 +13,14 @@ import { areas, things } from '../shelf'
         {
           areas.map((area) => (
             <li>
-              {area.things.length ? <a href={area.href}>{area.does}</a> : area.does}
+              {area.things.length ? <a href={area.href}>{area.name}</a> : area.name}
             </li>
           ))
         }
       </ul>
     </div>
     {things.map(({ Cover, href }) => Cover && <Cover href={href} />)}
-    <p class="free">The rest of the alphabet is still free.</p>
+    <p class="last">We build apps and own brands.</p>
   </main>
 </Layout>
 
@@ -49,7 +49,7 @@ import { areas, things } from '../shelf'
     font-weight: 600;
     letter-spacing: -0.035em;
   }
-  .free {
+  .last {
     padding: clamp(64px, 9vw, 150px) var(--gap) clamp(40px, 6vw, 100px);
     max-width: 14ch;
     text-wrap: balance;

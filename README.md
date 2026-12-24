@@ -26,7 +26,7 @@ Files and folders that start with `_` are parts, not pages.
 
 ### A new thing
 
-Make a folder in an area, for example `src/pages/companies/example/`:
+Make a folder in an area, for example `src/pages/brands/example/`:
 
 - `_thing.ts`: name, one line, colour and picture. With this it lights up its letter on the front page and appears on the area's page.
 - `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file.
@@ -36,7 +36,7 @@ Nothing outside the folder changes. To take the thing away, delete the folder.
 
 ### A new area
 
-Make a folder with an `_area.ts`: name, what FGHTech does there, and its place in the row. The sentence shows on the front page at once. The area gets its page, and the sentence its link, when there is a thing in it. An area that wants its own look puts an `index.astro` in its folder.
+Make a folder with an `_area.ts`: its name and its place in the row. The name shows on the front page at once. It gets its page and its link when there is a thing in it. An area that wants its own look puts an `index.astro` in its folder.
 
 ## GR Instant Sync
 
