@@ -16,13 +16,12 @@ import shark from './_media/shark.webp'
 import tiger from './_media/tiger.webp'
 import thanks from './_media/thanks.webp'
 
-// Where each animal has its mouth, and which way its cable leaves.
-type Animal = { name: string; picture: ImageMetadata; mouth: [number, number]; turn: number; way: string }
-const animals: Animal[] = [
-  { name: 'crocodile', picture: crocodile, mouth: [246, 408], turn: 17, way: 'M640 330C860 270 1010 230 1030 40S1010-400 1200-700' },
-  { name: 'dog', picture: dog, mouth: [232, 402], turn: 17, way: 'M640 320C900 250 1010 330 1130 340S1500 200 2600 260' },
-  { name: 'tiger', picture: tiger, mouth: [244, 420], turn: 16, way: 'M640 320C900 240 1150 270 1150 460S1050 900 1190 1300' },
-  { name: 'shark', picture: shark, mouth: [268, 502], turn: 18, way: 'M600 380C840 300 960 230 1090 250S1400 420 2600 340' },
+// Each animal, and which way its cable leaves.
+const animals = [
+  { name: 'crocodile', picture: crocodile, way: 'M800 330C1000 270 1260 230 1290 40S1240-500 1500-860' },
+  { name: 'dog', picture: dog, way: 'M800 330C1060 270 1220 360 1370 375S1820 210 3000 280' },
+  { name: 'tiger', picture: tiger, way: 'M800 360C1100 280 1340 320 1340 540S1230 1050 1380 1500' },
+  { name: 'shark', picture: shark, way: 'M800 400C1040 290 1200 220 1370 250S1760 460 3000 370' },
 ]
 ---
 
@@ -54,12 +53,11 @@ const animals: Animal[] = [
       </header>
       <ul aria-label="Four of the animals">
         {
-          animals.map(({ name, picture, ...cable }) => (
+          animals.map(({ name, picture, way }) => (
             <li class={name}>
               <div>
-                <Cable width={picture.width} height={picture.height} {...cable}>
-                  <Image src={picture} alt={`A ${name} with the plug of a charging cable sticking out of its mouth`} widths={[420, picture.width]} sizes="(max-width: 700px) 70vw, 400px" />
-                </Cable>
+                <Cable width={picture.width} height={picture.height} {way} />
+                <Image src={picture} alt={`A ${name} with the plug of a charging cable sticking out of its mouth`} widths={[420, picture.width]} sizes="(max-width: 700px) 70vw, 400px" />
               </div>
             </li>
           ))
