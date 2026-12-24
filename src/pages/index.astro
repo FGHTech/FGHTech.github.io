@@ -19,7 +19,7 @@ import { areas, things } from '../shelf'
         }
       </ul>
     </div>
-    {things.map(({ Cover, href }) => Cover && <Cover href={href} />)}
+    {things.map(({ Cover, href, ended }) => Cover && !ended && <Cover href={href} />)}
     <p class="last">We build apps and own brands.</p>
   </main>
 </Layout>

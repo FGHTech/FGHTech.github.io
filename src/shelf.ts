@@ -26,6 +26,8 @@ export interface Thing {
   picture: ImageMetadata
   /** True leaves it off the front page, the area's page and the sitemap of links. The address still works. */
   unlisted?: boolean
+  /** True when it has ended: it keeps its letter and page, but comes last in its area and has no cover on the front page. */
+  ended?: boolean
 }
 
 type Component = (props: Record<string, unknown>) => unknown
@@ -48,7 +50,7 @@ export const things = Object.entries(thingFiles)
       Cover: covers[`${folder}/_Cover.astro`],
     }
   })
-  .sort((a, b) => a.name.localeCompare(b.name))
+  .sort((a, b) => Number(a.ended ?? false) - Number(b.ended ?? false) || a.name.localeCompare(b.name))
 
 export const areas = Object.entries(areaFiles)
   .map(([file, area]) => {

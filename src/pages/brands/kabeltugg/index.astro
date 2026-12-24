@@ -1,0 +1,241 @@
+---
+// Kabeltugg has ended. This page remembers it, in its own pink.
+import '@fontsource-variable/fredoka/wght.css'
+import { Image } from 'astro:assets'
+import Head from '../../../shared/Head.astro'
+import Fgh from '../../../shared/Fgh.astro'
+import fox from './_media/fox.svg'
+import plug from './_media/plug.svg'
+import word from './_media/word.svg'
+import icon from './_media/icon.png'
+import share from './_media/share.jpg'
+import crocodile from './_media/crocodile.webp'
+import dog from './_media/dog.webp'
+import shark from './_media/shark.webp'
+import tiger from './_media/tiger.webp'
+
+const animals = [
+  { name: 'crocodile', picture: crocodile },
+  { name: 'dog', picture: dog },
+  { name: 'tiger', picture: tiger },
+  { name: 'shark', picture: shark },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Kabeltugg"
+      description="Kabeltugg was a web shop with small animals that bit onto charging cables and protected them. It is no longer running."
+      {share}
+      shareAlt="Kabeltugg: a fox looking at a charging cable"
+      {icon}
+      siteName="Kabeltugg"
+      themeColor="#ee9a9a"
+    />
+  </head>
+  <body data-brand="kabeltugg">
+    <main>
+      <header>
+        <h1><img src={word.src} alt="Kabeltugg" width="881" height="171" /></h1>
+        <div class="pair">
+          <img class="fox" src={fox.src} alt="A fox" width="313" height="624" />
+          <img class="plug" src={plug.src} alt="looking at a charging cable" width="110" height="649" />
+        </div>
+        <p>
+          Charging cables break. Kabeltugg, Swedish for “cable chew”, was a web shop with small animals that bit onto the
+          cable and protected it.
+        </p>
+      </header>
+      <ul aria-label="Four of the animals">
+        {
+          animals.map(({ name, picture }) => (
+            <li class={name}>
+              <div>
+                <Image src={picture} alt={`A ${name} with its mouth open around a cable`} widths={[420, picture.width]} sizes="(max-width: 700px) 70vw, 400px" />
+                <i />
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <footer>
+      <p>Kabeltugg is no longer running.</p>
+      <p class="by">From <Fgh size={16} /></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+  }
+  body {
+    background: #ee9a9a;
+    color: #111;
+    font: 500 19px/1.3 'Fredoka Variable', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>
+<style>
+  header {
+    --pad: clamp(18px, 2.5vw, 40px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto 1fr;
+    gap: clamp(20px, 4svh, 48px) 8vw;
+    height: 100svh;
+    min-height: 520px;
+    max-height: 1200px;
+    padding: var(--pad) var(--pad) 0;
+  }
+  h1 {
+    grid-column: 1 / -1;
+    line-height: 0;
+  }
+  h1 img {
+    width: min(100%, 118svh);
+    height: auto;
+  }
+  .pair {
+    display: flex;
+    align-items: end;
+    gap: clamp(16px, 3vw, 50px);
+    min-height: 0;
+  }
+  .pair img {
+    width: auto;
+    transform-origin: 50% 100%;
+  }
+  .fox {
+    height: 100%;
+    max-height: calc(100% - 24px);
+    align-self: end;
+    margin-bottom: 24px;
+    transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .plug {
+    height: 100%;
+    transition: transform 0.35s 0.06s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  @media (hover: hover) {
+    .pair:hover .fox {
+      transform: rotate(6deg);
+    }
+    .pair:hover .plug {
+      transform: rotate(5deg);
+    }
+  }
+  header p {
+    align-self: end;
+    max-width: 21ch;
+    padding-bottom: clamp(28px, 4vw, 64px);
+    font-size: clamp(24px, 3vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: clamp(40px, 7vw, 120px) 0;
+    background: #e8d537;
+  }
+  .dog,
+  .tiger {
+    background: #a5d8e6;
+  }
+  li div {
+    position: relative;
+    width: min(400px, 70%);
+  }
+  li :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* The cable, from the edge of the page into the mouth. */
+  i {
+    position: absolute;
+    right: calc(100% - var(--x));
+    top: var(--y);
+    width: 100vw;
+    height: 9%;
+    border-radius: 0 6px 6px 0;
+    background: linear-gradient(#fff 20%, #f1f1f1 55%, #b9bcc0);
+    transform: translateY(-50%) rotate(-9deg);
+    transform-origin: 100% 50%;
+    mask: linear-gradient(to left, transparent, #000 34px);
+  }
+  .crocodile {
+    --x: 34%;
+    --y: 66%;
+  }
+  .dog {
+    --x: 27%;
+    --y: 72%;
+  }
+  .tiger {
+    --x: 30%;
+    --y: 70%;
+  }
+  .shark {
+    --x: 35%;
+    --y: 75%;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    padding: clamp(18px, 2.5vw, 40px);
+  }
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    header {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr;
+      row-gap: 10px;
+    }
+    header p {
+      grid-row: 2;
+      max-width: 26ch;
+      padding-bottom: 12px;
+    }
+    .pair {
+      justify-content: center;
+    }
+  }
+  @media (max-width: 700px) {
+    ul {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pair img {
+      transition: none;
+    }
+  }
+</style>
