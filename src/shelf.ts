@@ -17,6 +17,8 @@ export interface Thing {
   name: string
   /** One true sentence. */
   line: string
+  /** Things with the same category stand together under it on the area's page. */
+  category?: string
   /** Where it leads, if it is only listed and has no page here. */
   href?: string
   /** Its letter on the front page, if that isn't the first one of its name. */
