@@ -1,0 +1,61 @@
+---
+import Layout from '../fghtech/Layout.astro'
+import Alphabet from '../fghtech/Alphabet.astro'
+import { areas, things } from '../shelf'
+---
+
+<Layout title="FGHTech" description="FGHTech owns companies, invests and builds apps.">
+  <main>
+    <div class="first">
+      <h1>FGHTech</h1>
+      <Alphabet />
+      <ul>
+        {
+          areas.map((area) => (
+            <li>
+              {area.things.length ? <a href={area.href}>{area.does}</a> : area.does}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    {things.map(({ Cover, href }) => Cover && <Cover href={href} />)}
+    <p class="free">The rest of the alphabet is still free.</p>
+  </main>
+</Layout>
+
+<style>
+  .first {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    min-height: 400px;
+  }
+  h1 {
+    padding: calc(var(--gap) * 0.8) var(--gap);
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    column-gap: var(--gap);
+    padding: calc(var(--gap) * 0.9) var(--gap);
+    list-style: none;
+    font-size: clamp(24px, 3vw, 52px);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  .free {
+    padding: clamp(64px, 9vw, 150px) var(--gap) clamp(40px, 6vw, 100px);
+    max-width: 14ch;
+    text-wrap: balance;
+    font-size: clamp(44px, 8.5vw, 150px);
+    line-height: 0.94;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+  }
+</style>

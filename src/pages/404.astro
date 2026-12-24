@@ -1,0 +1,30 @@
+---
+import Layout from '../fghtech/Layout.astro'
+---
+
+<Layout title="Nothing here – FGHTech" description="There is nothing at this address." noindex>
+  <main>
+    <h1>Nothing at this address.</h1>
+    <p><a href="/">Go to the front page</a></p>
+  </main>
+</Layout>
+
+<style>
+  main {
+    min-height: calc(100svh - 110px);
+    padding: var(--gap);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  h1 {
+    max-width: 8ch;
+    font-size: clamp(56px, 13vw, 230px);
+    line-height: 0.9;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+  }
+  p {
+    font-size: 24px;
+  }
+</style>

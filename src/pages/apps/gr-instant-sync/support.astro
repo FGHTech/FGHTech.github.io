@@ -1,0 +1,62 @@
+---
+import Text from './_Text.astro'
+const issues = 'https://github.com/FGHTech/gr-instant-sync-support/issues'
+const appleRefunds = 'https://reportaproblem.apple.com'
+---
+
+<Text title="Support – GR Instant Sync" heading="Support" description="Help with GR Instant Sync: pairing, connecting, unlocking and getting help.">
+  <h2>Get help</h2>
+  <p>
+    Open an issue on <a href={issues}>GitHub</a> and tell what happened. It helps to know your iPhone, its iOS version and
+    the camera’s firmware version.
+  </p>
+  <p>
+    Issues are public, so leave out serial numbers, network names and passwords. The app can share a log of what it did,
+    under Settings. Read it through before you attach it.
+  </p>
+
+  <h2>Common questions</h2>
+  <details>
+    <summary>How do I pair the camera?</summary>
+    <p>
+      On the camera, press MENU, go to the wrench and open Wireless Communication, then Pairing. The app shows each step on
+      a picture of the camera.
+    </p>
+  </details>
+  <details>
+    <summary>It can’t find the camera any more</summary>
+    <p>
+      On the camera, open Pairing › Paired Devices and release the iPhone. On the iPhone, remove the camera in Settings ›
+      Bluetooth. Then pair again.
+    </p>
+  </details>
+  <details>
+    <summary>Joining the Wi-Fi takes forever</summary>
+    <p>
+      Tap Join when iOS asks. If nothing happens, tap Try again. In a place with many networks, the other Wi-Fi band can
+      work better: see Use 5 GHz in the app’s settings.
+    </p>
+  </details>
+  <details>
+    <summary>What is free?</summary>
+    <p>
+      The first 50 photos. After that, a one-time payment unlocks the app for good. There is no subscription. A photo that
+      fails to download isn’t counted.
+    </p>
+  </details>
+  <details>
+    <summary>I have a new iPhone</summary>
+    <p>Tap Unlock, then Restore purchase, with the same Apple Account.</p>
+  </details>
+  <details>
+    <summary>I want my money back</summary>
+    <p>Apple handles refunds: <a href={appleRefunds}>reportaproblem.apple.com</a>.</p>
+  </details>
+  <details>
+    <summary>Which cameras work?</summary>
+    <p>The app is made for the GR IV. Others are untested.</p>
+  </details>
+
+  <h2>Photos</h2>
+  <p>The photos in the demo camera and the App Store pictures are the developer’s own, taken with a GR IV.</p>
+</Text>

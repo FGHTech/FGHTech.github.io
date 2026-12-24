@@ -1,0 +1,251 @@
+---
+// The alphabet, with F, G and H wide open. A thing lights up the letter it starts with.
+import { Image } from 'astro:assets'
+import { things } from '../shelf'
+
+const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
+  letter,
+  big: 'FGH'.includes(letter),
+  things: things.filter((thing) => thing.letter === letter),
+}))
+---
+
+<div class="alphabet">
+  {
+    letters.map(({ letter, big, things }) => (
+      <div
+        class:list={['letter', letter, { big, lit: things.length }]}
+        style={things[0] && `--color:${things[0].color};--on:${things[0].ink}`}
+      >
+        {things.map((thing) => (
+          <a href={thing.href} style={`background:${thing.color};color:${thing.ink}`}>
+            <Image src={thing.picture} alt="" widths={[800, 1200, 1800]} sizes="(max-aspect-ratio: 1) 270vw, 100vw" loading="eager" />
+            <span>{thing.name}</span>
+          </a>
+        ))}
+        {big ? (
+          <div class="bars" aria-hidden="true">
+            <i /><i /><i /><i /><i />
+          </div>
+        ) : (
+          <b aria-hidden="true">{letter}</b>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .alphabet {
+    --w: clamp(40px, 5.6vw, 120px);
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding-inline: var(--gap);
+  }
+  .letter {
+    position: relative;
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    border-left: 1px solid var(--line);
+    transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: open 0.9s cubic-bezier(0.7, 0, 0.15, 1) backwards;
+  }
+  @keyframes open {
+    from {
+      flex-grow: 3;
+    }
+  }
+  b {
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 600;
+    text-align: center;
+    color: var(--quiet);
+  }
+  .big {
+    flex-grow: 9;
+    border: 0;
+    margin-inline: calc(var(--gap) / 2);
+  }
+  .big.lit {
+    flex-grow: 15;
+  }
+  .lit:not(.big) {
+    flex-grow: 4;
+    border: 0;
+  }
+  @media (hover: hover) {
+    .letter:hover {
+      flex-grow: 2.4;
+    }
+    .lit:not(.big):hover {
+      flex-grow: 9;
+    }
+    .big:hover {
+      flex-grow: 11;
+    }
+    .big.lit:hover {
+      flex-grow: 19;
+    }
+  }
+
+  a {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  a :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  a span {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: 0;
+    font-weight: 600;
+  }
+  .big a span {
+    display: flex;
+    align-items: center;
+    height: var(--w);
+    padding-inline: calc(var(--w) * 0.3);
+    background: inherit;
+    font-size: clamp(18px, 1.9vw, 34px);
+    letter-spacing: -0.02em;
+  }
+  .lit:not(.big) a span {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    padding: 14px 10px;
+    left: auto;
+    right: 0;
+    top: 0;
+    bottom: auto;
+    font-size: 20px;
+    background: inherit;
+  }
+  .lit:not(.big) b {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 10px;
+    font-size: 22px;
+    background: var(--color);
+    color: var(--on);
+  }
+  a:focus-visible {
+    outline-offset: -8px;
+    z-index: 3;
+  }
+
+  /* The big three are drawn with bars, so that they fill whatever room there is. */
+  .bars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .bars i {
+    position: absolute;
+    background: var(--color, var(--ink));
+  }
+  .bars i:nth-child(1) {
+    inset: 0 auto 0 0;
+    width: var(--w);
+  }
+  .F i:nth-child(2) {
+    inset: 0 0 auto 0;
+    height: var(--w);
+  }
+  .F i:nth-child(3) {
+    left: 0;
+    right: 22%;
+    top: calc(50% - var(--w) / 2);
+    height: var(--w);
+  }
+  .G i:nth-child(2) {
+    inset: 0 0 auto 0;
+    height: var(--w);
+  }
+  .G i:nth-child(3) {
+    inset: auto 0 0 0;
+    height: var(--w);
+  }
+  .G i:nth-child(4) {
+    inset: 50% 0 0 auto;
+    width: var(--w);
+  }
+  .G i:nth-child(5) {
+    inset: 50% 0 auto 54%;
+    height: var(--w);
+  }
+  .H i:nth-child(2) {
+    inset: 0 0 0 auto;
+    width: var(--w);
+  }
+  .H i:nth-child(3) {
+    inset: calc(50% - var(--w) / 2) 0 auto 0;
+    height: var(--w);
+  }
+
+  /* On anything upright: A to E above, I to Z below, and the big three across the middle. */
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    .alphabet {
+      --w: clamp(26px, 8.2vw, 90px);
+      display: grid;
+      grid-template-columns: repeat(45, minmax(0, 1fr));
+      grid-template-rows: 30px minmax(0, 1fr) 30px 30px;
+      row-gap: 8px;
+    }
+    .letter {
+      grid-column: span 5;
+      justify-content: center;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+    .A, .B, .C, .D, .E {
+      grid-column: span 9;
+    }
+    .big {
+      margin-inline: 0;
+      border: 0;
+    }
+    .F, .H {
+      grid-column: span 13;
+    }
+    .G {
+      grid-column: span 19;
+      margin-inline: 8px;
+    }
+    .big a span {
+      font-size: clamp(12px, 4.1vw, 30px);
+      white-space: nowrap;
+      padding-inline: 8px;
+    }
+    .lit:not(.big) :is(a :global(img), a span) {
+      display: none;
+    }
+    .lit:not(.big) b {
+      inset: 0;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      pointer-events: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letter {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>

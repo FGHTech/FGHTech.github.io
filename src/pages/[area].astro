@@ -1,0 +1,42 @@
+---
+// The page of an area. It exists once the area has something in it. An area that wants its own look puts an
+// index.astro in its folder, which then takes over from this one.
+import Layout from '../fghtech/Layout.astro'
+import { areas } from '../shelf'
+
+export function getStaticPaths() {
+  return areas.filter((area) => area.things.length).map((area) => ({ params: { area: area.slug }, props: { area } }))
+}
+const { area } = Astro.props
+---
+
+<Layout title={`${area.name} – FGHTech`} description={`FGHTech ${area.does[0].toLowerCase()}${area.does.slice(1)}`}>
+  <main>
+    <h1>{area.name}</h1>
+    {
+      area.things.map(({ Cover, href, name, line }) =>
+        Cover ? (
+          <Cover href={href} />
+        ) : (
+          <p>
+            <a href={href}>{name}</a> {line}
+          </p>
+        ),
+      )
+    }
+  </main>
+</Layout>
+
+<style>
+  h1 {
+    padding: clamp(48px, 9vw, 140px) var(--gap) 0.24em;
+    font-size: clamp(76px, 19vw, 330px);
+    line-height: 0.8;
+    font-weight: 600;
+    letter-spacing: -0.06em;
+  }
+  p {
+    padding: var(--gap);
+    font-size: 24px;
+  }
+</style>

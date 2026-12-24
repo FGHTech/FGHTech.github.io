@@ -1,0 +1,84 @@
+---
+// The pages to read: support and privacy.
+import Layout from './_Layout.astro'
+interface Props {
+  title: string
+  heading: string
+  description: string
+}
+const { title, heading, description } = Astro.props
+---
+
+<Layout {title} {description} themeColor={{ light: '#f2efea', dark: '#0d0d0d' }}>
+  <main>
+    <header>
+      <a href="/apps/gr-instant-sync/">GR Instant Sync</a>
+      <h1>{heading}</h1>
+    </header>
+    <div class="text"><slot /></div>
+  </main>
+</Layout>
+
+<style>
+  main {
+    color-scheme: light dark;
+    --page: light-dark(#f2efea, #0d0d0d);
+    --text: light-dark(#0d0d0d, #f2efea);
+    background: var(--page);
+    color: var(--text);
+    padding: var(--pad) var(--pad) clamp(72px, 10vw, 160px);
+  }
+  header a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  header a:hover {
+    text-decoration: underline;
+  }
+  h1 {
+    margin: clamp(36px, 7vw, 110px) 0 clamp(32px, 5vw, 80px) -0.05em;
+    color: var(--red);
+    font-size: clamp(72px, 17vw, 300px);
+  }
+  .text {
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: clamp(0px, 14vw, 260px);
+  }
+  .text :global(h2) {
+    margin: 1.7em 0 0.5em;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .text :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .text :global(p),
+  .text :global(ul) {
+    margin-bottom: 0.8em;
+  }
+  .text :global(ul) {
+    padding-left: 1.1em;
+  }
+  .text :global(li) {
+    margin-bottom: 0.5em;
+  }
+  .text :global(details) {
+    border-top: 1px solid color-mix(in srgb, var(--text) 22%, transparent);
+  }
+  .text :global(summary) {
+    padding: 15px 0;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+  }
+  .text :global(details p) {
+    padding-bottom: 8px;
+  }
+</style>

@@ -1,0 +1,665 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image, getImage } from 'astro:assets'
+import Layout from './_Layout.astro'
+import Store from './_Store.astro'
+import Fgh from '../../../shared/Fgh.astro'
+import { film } from './_settings'
+
+const list = (files: Record<string, ImageMetadata>) =>
+  Object.keys(files)
+    .sort()
+    .map((name) => files[name])
+
+// The camera from the front (first) to the back (last), as it turns.
+const turn = list(import.meta.glob<ImageMetadata>('./_media/camera/*.webp', { eager: true, import: 'default' }))
+const photos = list(import.meta.glob<ImageMetadata>('./_media/photos/*.jpg', { eager: true, import: 'default' }))
+const shots = list(import.meta.glob<ImageMetadata>('./_media/store/*.{png,jpg,webp}', { eager: true, import: 'default' }))
+const films = import.meta.glob<string>('./_media/film.{mp4,jpg}', { eager: true, query: '?url', import: 'default' })
+
+// Photos that hold a whole screen, one after the other, in the part about speed.
+const pick = import.meta.glob<ImageMetadata>('./_media/photos/{15,16,11,08}.jpg', { eager: true, import: 'default' })
+const full = ['15', '16', '11', '08'].map((name) => pick[`./_media/photos/${name}.jpg`])
+
+const frames = await Promise.all(turn.slice(1).map((src) => getImage({ src, width: 1200, format: 'webp', quality: 70 })))
+const count = photos.length
+const drop = Math.round(count * 0.55)
+---
+
+<Layout
+  title="GR Instant Sync"
+  description="Brings your latest photos from a Ricoh GR IV to your iPhone. One button. 50 photos free, then pay once."
+>
+  <main>
+    <div class="stage">
+      <div class="pin">
+        <section class="hero">
+          <div class="top">
+            <Fgh />
+            <a href="/apps/gr-instant-sync/support/">Support</a>
+          </div>
+          <h1>GR Instant Sync</h1>
+          <p>Your latest photos, from the GR&nbsp;IV to the iPhone. One button.</p>
+          <div class="store"><Store /></div>
+          <div class="camera" data-frames={JSON.stringify(frames.map((frame) => frame.src))}>
+            <Image
+              src={turn[0]}
+              alt="A Ricoh GR IV"
+              widths={[720, 1080, 1440]}
+              sizes="(max-width: 700px) 125vw, 66vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <canvas width="1200" height="800" aria-hidden="true"></canvas>
+            <div class="display" aria-hidden="true">
+              <Image src={full[0]} alt="" widths={[900, 1800]} sizes="100vw" loading="lazy" />
+            </div>
+          </div>
+        </section>
+
+        <section class="speed">
+          {
+            full.map((src, i) => (
+              <Image {src} alt="" class="photo" widths={[900, 1800]} sizes="(max-aspect-ratio: 16/9) 178vh, 100vw" loading="lazy" data-on={i === 0} />
+            ))
+          }
+          <div class="words">
+            <h2><span class="time">1.4</span> s</h2>
+            <div>
+              <p class="big">for a 15&nbsp;MB photo. Built&nbsp;to&nbsp;be the&nbsp;fastest.</p>
+              <button type="button" class="again" hidden>Play it once more</button>
+              <p class="note">Measured on a GR IV over 5 GHz Wi-Fi<span class="same" hidden>. The photo here takes just as long</span>.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="sync" data-drop={drop}>
+      <h2>One button.</h2>
+      <div class="board">
+        {photos.map((src) => <Image {src} alt="" widths={[260, 520]} sizes="(max-width: 700px) 34vw, 17vw" />)}
+      </div>
+      <div class="press">
+        <button type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M4.500 12.500 12 20l7.500-7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <span>Download latest {count}</span>
+        </button>
+        <div class="state" role="status"></div>
+      </div>
+      <div class="back">
+        <h2>It finds its way back.</h2>
+        <p>
+          Walk off with the camera and the connection drops. The app looks for the camera, connects by itself and carries on
+          with the photo it was at. <small>The transfer shown here is shortened.</small>
+        </p>
+      </div>
+    </section>
+
+    {
+      film && (
+        <section class="film">
+          <video controls playsinline preload="none" poster={films['./_media/film.jpg']} src={films['./_media/film.mp4']} />
+        </section>
+      )
+    }
+    {
+      shots.length > 0 && (
+        <section class="shots" aria-label="Pictures of the app" tabindex="0">
+          {shots.map((src) => <Image {src} alt="" widths={[400, 800]} sizes="(max-width: 700px) 70vw, 400px" />)}
+        </section>
+      )
+    }
+
+    <section class="price">
+      <h2>50 photos free. Then pay once.</h2>
+      <div class="bars" aria-hidden="true">
+        {Array.from({ length: 50 }, () => <i />)}
+        <b></b>
+      </div>
+      <p class="free">The first 50 photos cost nothing.</p>
+      <p class="once">After that, one payment unlocks the app for good. No subscription.</p>
+    </section>
+
+    <section class="end">
+      <p>For the Ricoh GR IV and the iPhone.</p>
+      <Store />
+    </section>
+  </main>
+</Layout>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const $ = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T & HTMLElement>(selector)!
+  const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
+
+  // Speed: the next photo comes in over the one before, in the time it takes for real.
+  const layers = [...document.querySelectorAll<HTMLImageElement>('.speed .photo')]
+  const time = $('.time'), again = $<HTMLButtonElement>('.again')
+  let shown = 0, busy = false
+  async function load() {
+    if (busy) return
+    busy = true
+    const next = (shown + 1) % layers.length
+    const image = layers[next]
+    image.loading = 'eager'
+    await image.decode().catch(() => {})
+    layers.forEach((layer, i) => (layer.style.zIndex = i === next ? '1' : '0'))
+    image.dataset.on = 'true'
+    const start = performance.now()
+    await new Promise<void>((done) => {
+      const step = (now: number) => {
+        const t = Math.min(1, Math.max(0, (now - start) / 1400))
+        image.style.clipPath = `inset(0 0 ${100 - t * 100}% 0)`
+        time.textContent = (t * 1.4).toFixed(1)
+        t < 1 ? requestAnimationFrame(step) : done()
+      }
+      requestAnimationFrame(step)
+    })
+    layers[shown].dataset.on = 'false'
+    shown = next
+    busy = false
+  }
+  if (!calm) {
+    again.hidden = $('.same').hidden = false
+    again.addEventListener('click', load)
+  }
+
+  // The camera turns its back, and its display becomes the screen.
+  const stage = $('.stage'), camera = $('.camera'), speed = $('.speed')
+  const context = camera.querySelector('canvas')!.getContext('2d')!
+  const frames: HTMLImageElement[] = []
+  const ease = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) }
+  let drawn = -1, played = false
+  // The middle and size of the display in the last picture, as parts of the picture.
+  const display = { x: 0.355, y: 0.5415, w: 0.534, h: 0.533 }
+
+  function draw() {
+    const wide = innerWidth, high = camera.parentElement!.clientHeight
+    const p = Math.max(0, -stage.getBoundingClientRect().top / (stage.offsetHeight - high))
+    const turned = ease(p / 0.42), zoom = Math.min(1, Math.max(0, (p - 0.36) / 0.46)), z = zoom * zoom * zoom
+    const frame = Math.round(turned * frames.length) - 1
+    if (frame !== drawn) {
+      context.clearRect(0, 0, 1200, 800)
+      if (frame >= 0) context.drawImage(frames[frame], 0, 0, 1200, 800)
+      camera.dataset.turned = String(frame >= 0)
+      drawn = frame
+    }
+    const width = camera.offsetWidth, height = camera.offsetHeight, left = camera.offsetLeft, top = camera.offsetTop
+    const fill = 1.05 * Math.max(wide / (display.w * width), high / (display.h * height))
+    // Settles in the middle while turning, then grows until the display covers everything.
+    const settle = Math.min(1, (0.8 * wide) / width), scale = (1 + (settle - 1) * turned) * Math.pow(fill / settle, z)
+    const aim = ease((p - 0.1) / 0.5)
+    const x = (wide / 2 - left - width * (0.5 + (display.x - 0.5) * aim * scale)) * turned
+    const middle = top + height / 2 + (display.y - 0.5) * height * scale * aim
+    const y = (high / 2 - middle) * turned
+    camera.style.transform = `translate(${x}px,${y}px) scale(${scale})`
+    stage.style.setProperty('--away', String(ease(p / 0.26)))
+    stage.style.setProperty('--photo', String(ease((p - 0.38) / 0.08)))
+    const there = p > 0.83
+    speed.dataset.there = String(there)
+    speed.inert = !there
+    if (there && !played) { played = true; setTimeout(load, 700) }
+  }
+
+  const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData
+  if (!calm && !saving) {
+    const sources: string[] = JSON.parse(camera.dataset.frames!)
+    const fetchFrames = () =>
+      Promise.all(sources.map(async (src, i) => {
+        const image = (frames[i] = new Image())
+        image.src = src
+        await image.decode()
+      })).then(() => {
+        // Not while someone has scrolled past: the page would jump.
+        if (scrollY > innerHeight * 0.5) return
+        stage.dataset.live = 'true'
+        let asked = false
+        const ask = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; draw() }) } }
+        addEventListener('scroll', ask, { passive: true })
+        addEventListener('resize', ask)
+        draw()
+      }).catch(() => {})
+    document.readyState === 'complete' ? fetchFrames() : addEventListener('load', fetchFrames, { once: true })
+  }
+
+  // One button: everything comes over, and a lost connection on the way doesn't matter.
+  const sync = $('.sync'), press = sync.querySelector<HTMLButtonElement>('.press button')!, state = $('.state')
+  const photos = [...sync.querySelectorAll('img')], drop = Number(sync.dataset.drop)
+  press.disabled = false
+  sync.dataset.ready = 'true'
+  press.addEventListener('click', async () => {
+    sync.dataset.state = 'on'
+    photos.forEach((photo) => delete photo.dataset.here)
+    for (const [i, photo] of photos.entries()) {
+      if (i === drop) {
+        sync.dataset.state = 'lost'
+        state.textContent = 'Connection lost. Looking for the camera…'
+        await wait(2200)
+        sync.dataset.state = 'on'
+        state.textContent = `Back. On from ${i + 1}.`
+        await wait(1000)
+      }
+      photo.dataset.here = 'true'
+      state.style.setProperty('--part', String((i + 1) / photos.length))
+      state.textContent = `${i + 1} of ${photos.length}`
+      await wait(calm ? 60 : 170)
+    }
+    await wait(500)
+    state.textContent = `All ${photos.length} are on the iPhone.`
+    await wait(2600)
+    sync.dataset.state = 'done'
+    press.querySelector('span')!.textContent = 'Once more'
+  })
+</script>
+
+<style>
+  /* First screen */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    height: 100svh;
+    min-height: 340px;
+    overflow: hidden;
+    background: var(--red);
+  }
+  .top {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px var(--pad);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    opacity: calc(1 - var(--away, 0));
+  }
+  .top > a:last-child {
+    padding-block: 9px;
+    text-decoration: none;
+  }
+  h1 {
+    position: absolute;
+    left: calc(var(--pad) - 0.05em);
+    bottom: calc(var(--pad) + clamp(84px, 9vw, 150px));
+    max-width: 4.5ch;
+    font-size: min(13.6vw, 23svh);
+    line-height: 0.84;
+    letter-spacing: -0.055em;
+    transform: translateY(calc(var(--away, 0) * -40svh));
+    opacity: calc(1 - var(--away, 0));
+  }
+  .hero > p,
+  .store {
+    position: absolute;
+    bottom: var(--pad);
+    opacity: calc(1 - var(--away, 0) * 2);
+  }
+  .hero > p {
+    left: var(--pad);
+    max-width: 24ch;
+    font-size: clamp(20px, 1.9vw, 30px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .store {
+    z-index: 3;
+    right: var(--pad);
+  }
+  .store :global(p) {
+    min-height: 0;
+    font-size: clamp(19px, 1.9vw, 30px);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .camera {
+    position: absolute;
+    z-index: 2;
+    width: min(66vw, 118svh);
+    aspect-ratio: 3 / 2;
+    right: -4vw;
+    top: 5svh;
+  }
+  .camera > :global(img),
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .camera[data-turned='true'] > :global(img) {
+    visibility: hidden;
+  }
+  .display {
+    position: absolute;
+    left: 8.6%;
+    top: 27.25%;
+    width: 53.8%;
+    height: 53.9%;
+    clip-path: polygon(0.15% 0.15%, 99.8% 0.2%, 99.7% 99.8%, 0.6% 99.1%);
+    opacity: var(--photo, 0);
+  }
+  .display :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* 1.4 s */
+  .speed {
+    position: relative;
+    isolation: isolate;
+    height: 100svh;
+    min-height: 340px;
+    overflow: hidden;
+    background: var(--black);
+  }
+  .speed :global(.photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+  }
+  .speed :global(.photo[data-on='true']) {
+    visibility: inherit;
+  }
+  .words {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px var(--pad);
+    padding: var(--pad);
+    background: linear-gradient(transparent, rgb(0 0 0 / 0.55));
+  }
+  .speed h2 {
+    margin-left: -0.05em;
+    font-size: min(28vw, 52svh);
+    line-height: 0.74;
+    letter-spacing: -0.07em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .big {
+    max-width: 15ch;
+    font-size: clamp(26px, 3vw, 50px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .again {
+    min-height: 48px;
+    margin: 18px 0;
+    padding: 0 22px;
+    border-radius: 99px;
+    background: #fff;
+    color: var(--black);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .note {
+    max-width: 34ch;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  /* With motion, both share one pinned screen. Without it they simply follow each other. */
+  .stage[data-live='true'] {
+    height: 380svh;
+  }
+  [data-live='true'] .pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 340px;
+    overflow: hidden;
+  }
+  [data-live='true'] .speed {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  [data-live='true'] .speed[data-there='true'] {
+    visibility: visible;
+    opacity: 1;
+  }
+  [data-live='true'] .words {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  [data-live='true'] [data-there='true'] .words {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* One button */
+  .sync {
+    padding: clamp(72px, 10vw, 170px) var(--pad);
+    background: var(--white);
+    color: var(--black);
+  }
+  .sync h2,
+  .price h2 {
+    margin-left: -0.05em;
+    font-size: clamp(64px, 13.5vw, 260px);
+  }
+  .board {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+    margin: clamp(28px, 4vw, 64px) calc(var(--pad) * -1) 0;
+  }
+  .board :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .sync[data-ready='true'] .board :global(img) {
+    opacity: 0.25;
+    transition: opacity 0.2s;
+  }
+  .sync[data-ready='true'] .board :global(img[data-here='true']) {
+    opacity: 1;
+    animation: land 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes land {
+    from {
+      transform: scale(1.16);
+    }
+  }
+  .press {
+    position: relative;
+    margin: 4px calc(var(--pad) * -1) 0;
+    height: clamp(96px, 13vw, 210px);
+    font-size: clamp(30px, 6vw, 104px);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+  .press button,
+  .state {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    width: 100%;
+    color: #fff;
+    background: var(--red);
+  }
+  .press button {
+    letter-spacing: inherit;
+  }
+  .press button:hover {
+    background: var(--black);
+  }
+  .press button:focus-visible {
+    outline-offset: -10px;
+  }
+  .press svg {
+    width: 0.8em;
+    height: 0.8em;
+  }
+  .press button:hover svg {
+    color: var(--red);
+  }
+  .state {
+    justify-content: flex-start;
+    padding-inline: var(--pad);
+    background: linear-gradient(var(--red), var(--red)) 0 / calc(var(--part, 0) * 100%) 100% no-repeat var(--black);
+    font-variant-numeric: tabular-nums;
+    visibility: hidden;
+    line-height: 1;
+  }
+  .sync:is([data-state='on'], [data-state='lost']) .state {
+    visibility: visible;
+  }
+  .sync:is([data-state='on'], [data-state='lost']) button {
+    visibility: hidden;
+  }
+  .sync[data-state='lost'] .state {
+    background: var(--black);
+    font-size: clamp(24px, 4vw, 72px);
+  }
+  .back {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: end;
+    gap: 24px var(--pad);
+    margin-top: clamp(80px, 11vw, 190px);
+  }
+  .back h2 {
+    max-width: 7ch;
+    font-size: clamp(56px, 10vw, 190px);
+  }
+  .back p {
+    max-width: 32ch;
+    font-size: clamp(20px, 1.7vw, 27px);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .back small {
+    display: block;
+    margin-top: 14px;
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .film video {
+    display: block;
+    width: 100%;
+    max-height: 100svh;
+    background: var(--black);
+  }
+  .shots {
+    display: flex;
+    gap: 12px;
+    padding: var(--pad);
+    overflow-x: auto;
+    background: var(--white);
+  }
+  .shots :global(img) {
+    flex: none;
+    width: min(70vw, 400px);
+    height: auto;
+    border-radius: 20px;
+  }
+
+  /* 50 free, then once */
+  .price {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px var(--pad);
+    padding: clamp(72px, 10vw, 170px) var(--pad);
+    background: var(--black);
+  }
+  .price h2 {
+    grid-column: 1 / -1;
+    max-width: 7.5ch;
+  }
+  .bars {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: clamp(2px, 0.35vw, 6px);
+    height: clamp(130px, 17vw, 300px);
+    margin: clamp(40px, 6vw, 100px) calc(var(--pad) * -1) 0 0;
+  }
+  .bars i {
+    flex: 1;
+    background: var(--white);
+  }
+  .bars b {
+    flex: 0 0 50%;
+    background: var(--red);
+  }
+  .price p {
+    max-width: 24ch;
+    font-size: clamp(20px, 2.2vw, 36px);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+  }
+
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 40px;
+    padding: clamp(28px, 4vw, 64px) var(--pad);
+    background: var(--red);
+  }
+  .end p,
+  .end :global(p) {
+    font-size: clamp(24px, 3vw, 50px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    min-height: 0;
+    white-space: normal;
+  }
+
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    h1 {
+      bottom: calc(var(--pad) + max(108px, 15vw));
+      font-size: min(25vw, 14.5svh);
+    }
+    .hero > p {
+      bottom: calc(var(--pad) + 40px);
+    }
+    .store {
+      right: auto;
+      left: var(--pad);
+    }
+    .camera {
+      width: min(122vw, 62svh);
+      right: auto;
+      left: 1vw;
+      top: 7svh;
+    }
+    .words {
+      display: block;
+    }
+    .speed h2 {
+      margin-bottom: 26px;
+      font-size: 45vw;
+    }
+    .board {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .back {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

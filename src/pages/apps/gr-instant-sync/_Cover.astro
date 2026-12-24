@@ -1,0 +1,81 @@
+---
+// How GR Instant Sync looks on FGHTech's own pages.
+import '@fontsource-variable/inter/wght.css'
+import { Image } from 'astro:assets'
+import camera from './_media/camera/00.webp'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+---
+
+<a class="cover" href={href}>
+  <h2>GR Instant Sync</h2>
+  <p>Your latest photos, from the camera to the iPhone. One button.</p>
+  <Image src={camera} alt="" widths={[600, 1000, 1440]} sizes="(max-width: 700px) 120vw, 74vw" />
+</a>
+
+<style>
+  .cover {
+    position: relative;
+    display: block;
+    height: clamp(560px, 62vw, 1100px);
+    overflow: hidden;
+    padding: clamp(18px, 2.5vw, 40px);
+    background: #df4730;
+    color: #fff;
+    font-family: -apple-system, 'Inter Variable', sans-serif;
+    text-decoration: none;
+  }
+  h2 {
+    max-width: 5ch;
+    margin: 0;
+    font-size: clamp(84px, 17.5vw, 330px);
+    font-weight: 700;
+    line-height: 0.84;
+    letter-spacing: -0.055em;
+  }
+  p {
+    position: absolute;
+    left: clamp(18px, 2.5vw, 40px);
+    bottom: clamp(18px, 2.5vw, 40px);
+    max-width: 17ch;
+    margin: 0;
+    font-size: clamp(22px, 2.2vw, 36px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .cover :global(img) {
+    position: absolute;
+    width: 66%;
+    height: auto;
+    right: -15%;
+    bottom: -6%;
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cover:hover :global(img) {
+    transform: translateX(-2%) rotate(-1.5deg);
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
+  }
+  @media (max-width: 700px) {
+    .cover {
+      height: 640px;
+    }
+    .cover :global(img) {
+      width: 112%;
+      right: -22%;
+      bottom: 78px;
+    }
+    p {
+      max-width: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover :global(img) {
+      transition: none;
+    }
+  }
+</style>
