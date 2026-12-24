@@ -258,7 +258,7 @@ const drop = Math.round(count * 0.55)
   .hero {
     position: relative;
     height: 100svh;
-    min-height: 600px;
+    min-height: 340px;
     overflow: hidden;
     background: var(--red);
   }
@@ -269,7 +269,7 @@ const drop = Math.round(count * 0.55)
     justify-content: space-between;
     align-items: center;
     padding: 10px var(--pad);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
     opacity: calc(1 - var(--away, 0));
   }
@@ -282,7 +282,7 @@ const drop = Math.round(count * 0.55)
     left: calc(var(--pad) - 0.05em);
     bottom: calc(var(--pad) + clamp(84px, 9vw, 150px));
     max-width: 4.5ch;
-    font-size: min(14.4vw, 25svh);
+    font-size: min(13.6vw, 23svh);
     line-height: 0.84;
     letter-spacing: -0.055em;
     transform: translateY(calc(var(--away, 0) * -40svh));
@@ -349,7 +349,7 @@ const drop = Math.round(count * 0.55)
   .speed {
     position: relative;
     height: 100svh;
-    min-height: 600px;
+    min-height: 340px;
     overflow: hidden;
     background: var(--black);
   }
@@ -414,7 +414,7 @@ const drop = Math.round(count * 0.55)
     position: sticky;
     top: 0;
     height: 100svh;
-    min-height: 600px;
+    min-height: 340px;
     overflow: hidden;
   }
   [data-live='true'] .speed {
@@ -621,10 +621,10 @@ const drop = Math.round(count * 0.55)
     white-space: normal;
   }
 
-  @media (max-width: 700px) {
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
     h1 {
-      bottom: calc(var(--pad) + 108px);
-      font-size: min(25vw, 15svh);
+      bottom: calc(var(--pad) + max(108px, 15vw));
+      font-size: min(25vw, 14.5svh);
     }
     .hero > p {
       bottom: calc(var(--pad) + 40px);
