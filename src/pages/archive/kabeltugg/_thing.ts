@@ -1,5 +1,5 @@
 import type { Thing } from '../../../shelf'
-import picture from './_media/letter.jpg'
+import picture from './_media/share.jpg'
 
 export default {
   name: 'Kabeltugg',
@@ -7,5 +7,4 @@ export default {
   color: '#ee9a9a',
   ink: '#111',
   picture,
-  ended: true,
 } satisfies Thing

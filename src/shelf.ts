@@ -26,8 +26,8 @@ export interface Thing {
   picture: ImageMetadata
   /** True leaves it off the front page, the area's page and the sitemap of links. The address still works. */
   unlisted?: boolean
-  /** True when it has ended: it keeps its letter and page, but comes last in its area and has no cover on the front page. */
-  ended?: boolean
+  /** True moves it to the archive without changing its address. What lies in the folder archive is there already. */
+  archived?: boolean
 }
 
 type Component = (props: Record<string, unknown>) => unknown
@@ -36,7 +36,8 @@ const areaFiles = import.meta.glob<Area>('/src/pages/*/_area.ts', { eager: true,
 const thingFiles = import.meta.glob<Thing>('/src/pages/*/*/_thing.ts', { eager: true, import: 'default' })
 const covers = import.meta.glob<Component>('/src/pages/*/*/_Cover.astro', { eager: true, import: 'default' })
 
-export const things = Object.entries(thingFiles)
+/** Everything, the archive included. */
+const all = Object.entries(thingFiles)
   .filter(([, thing]) => !thing.unlisted)
   .map(([file, thing]) => {
     const folder = file.replace('/_thing.ts', '')
@@ -46,15 +47,19 @@ export const things = Object.entries(thingFiles)
       area,
       slug,
       href: `/${area}/${slug}/`,
+      archived: thing.archived || area === 'archive',
       letter: (thing.letter ?? thing.name[0]).toUpperCase(),
       Cover: covers[`${folder}/_Cover.astro`],
     }
   })
-  .sort((a, b) => Number(a.ended ?? false) - Number(b.ended ?? false) || a.name.localeCompare(b.name))
+  .sort((a, b) => a.name.localeCompare(b.name))
+
+/** What the front page shows. */
+export const things = all.filter((thing) => !thing.archived)
 
 export const areas = Object.entries(areaFiles)
   .map(([file, area]) => {
     const slug = file.split('/')[3]
-    return { ...area, slug, href: `/${slug}/`, things: things.filter((thing) => thing.area === slug) }
+    return { ...area, slug, href: `/${slug}/`, things: all.filter((thing) => (thing.archived ? 'archive' : thing.area) === slug) }
   })
   .sort((a, b) => a.order - b.order)
