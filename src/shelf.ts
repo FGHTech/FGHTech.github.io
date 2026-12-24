@@ -17,6 +17,8 @@ export interface Thing {
   name: string
   /** One true sentence. */
   line: string
+  /** Where its cover comes on the front page. Without it, last. */
+  order?: number
   /** What it is, for its cover to show: "E-commerce". */
   tags?: string[]
   /** The year it began. The archive goes by it, newest first. */

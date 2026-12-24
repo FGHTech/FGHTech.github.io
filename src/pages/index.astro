@@ -2,6 +2,8 @@
 import Layout from '../fghtech/Layout.astro'
 import Alphabet from '../fghtech/Alphabet.astro'
 import { areas, things } from '../shelf'
+
+const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
 ---
 
 <Layout title="FGHTech" description="FGHTech builds apps and brands.">
@@ -19,7 +21,7 @@ import { areas, things } from '../shelf'
         }
       </ul>
     </div>
-    {things.map(({ Cover, href }) => Cover && <Cover href={href} />)}
+    {covers.map(({ Cover, href }) => Cover && <Cover href={href} />)}
     <p class="last">We build apps and brands.</p>
   </main>
 </Layout>

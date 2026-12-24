@@ -28,7 +28,7 @@ Files and folders that start with `_` are parts, not pages.
 
 Make a folder in an area, for example `src/pages/brands/example/`:
 
-- `_thing.ts`: name, one line, colour and picture. With this it lights up its letter on the front page and appears on the area's page.
+- `_thing.ts`: name, one line, colour, picture and `order`, its place on the front page. With this it lights up its letter on the front page and appears on the area's page.
 - `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file. If the thing has a place of its own to go to, end the page with `src/shared/LinkCard.astro`.
 - `_Cover.astro` (optional): how it looks on FGHTech's own pages. Only use Astro's scoped styles here.
 
