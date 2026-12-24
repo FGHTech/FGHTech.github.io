@@ -36,7 +36,7 @@ Nothing outside the folder changes. To take the thing away, delete the folder. A
 
 ### The archive
 
-What has ended goes in `src/pages/archive/`. It shows on the Archive page and leaves the front page. If its address is already out in the world, leave the folder where it is and set `archived: true` in its `_thing.ts` instead: that moves it to the archive without changing the address. The archive goes by the year in `from`, newest first, `to` is the year it ended, and `tags` say what each thing was.
+What has ended goes in `src/pages/archive/`. It shows on the Archive page and leaves the front page. If its address is already out in the world, leave the folder where it is and set `archived: true` in its `_thing.ts` instead: that moves it to the archive without changing the address. The archive goes by the year in `from`, newest first, `to` is the year it ended, and `tags` say what each thing was. A thing with a page of its own there starts it with `_Top.astro`, which puts FGHTech's name at the top.
 
 ### A new area
 

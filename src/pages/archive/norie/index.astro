@@ -1,0 +1,193 @@
+---
+// Norie has ended. This page remembers it: choose a tip and it snaps onto the cable.
+import '@fontsource-variable/montserrat/wght.css'
+import Head from '../../../shared/Head.astro'
+import Fgh from '../../../shared/Fgh.astro'
+import Cable from './_Cable.astro'
+import Top from '../_Top.astro'
+import thing from './_thing'
+import word from './_media/word.svg'
+import icon from './_media/icon.png'
+import share from './_media/share.jpg'
+
+const tips = [
+  { id: 'micro', name: 'micro USB' },
+  { id: 'lightning', name: 'Lightning' },
+  { id: 'usbc', name: 'USB-C' },
+]
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head
+      title="Norie"
+      description="Norie was one charging cable with three magnetic tips: micro USB, Lightning and USB-C. It is no longer sold."
+      {share}
+      shareAlt="Norie: a black cable with three magnetic tips"
+      {icon}
+      siteName="Norie"
+      themeColor="#58a4d7"
+    />
+  </head>
+  <body data-brand="norie">
+    <Top />
+    <main>
+      <header>
+        <h1><img src={word.src} alt="Norie" width={word.width} height={word.height} /></h1>
+        <div class="cable"><Cable /></div>
+        <div class="words">
+          <p>One charging cable with three magnetic&nbsp;tips. <span>{thing.from}–{thing.to}.</span></p>
+          <fieldset>
+            <legend>Put a tip on the cable</legend>
+            {
+              tips.map(({ id, name }) => (
+                <label>
+                  <input type="radio" name="tip" id={id} checked={id === 'lightning'} />
+                  <span>{name}</span>
+                </label>
+              ))
+            }
+          </fieldset>
+        </div>
+      </header>
+    </main>
+    <footer>
+      <p>Norie is no longer sold.</p>
+      <p class="by">From <Fgh size={16} /></p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    min-width: 0;
+  }
+  body {
+    background: #58a4d7;
+    color: #0b1720;
+    font: 600 18px/1.3 'Montserrat Variable', 'Avenir Next', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>
+<style>
+  header {
+    --pad: clamp(18px, 2.5vw, 40px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100svh - var(--top));
+    min-height: max(520px, 48.6vw);
+    max-height: 62vw;
+    overflow: hidden;
+    padding: var(--pad);
+  }
+  h1 {
+    line-height: 0;
+  }
+  h1 img {
+    width: 62vw;
+    height: auto;
+  }
+  .cable {
+    position: absolute;
+    left: 0;
+    width: 96vw;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  header:has(#micro:checked) .cable {
+    --micro: 1;
+  }
+  header:has(#lightning:checked) .cable {
+    --lightning: 1;
+  }
+  header:has(#usbc:checked) .cable {
+    --usbc: 1;
+  }
+  .words {
+    position: relative;
+    max-width: 62vw;
+  }
+  header p {
+    max-width: 21ch;
+    font-size: clamp(22px, 2.7vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  header p span {
+    white-space: nowrap;
+  }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(18px, 2vw, 32px);
+    margin-top: clamp(8px, 1.4vw, 22px);
+    padding: 0;
+    border: 0;
+  }
+  legend,
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+  }
+  label span {
+    padding-bottom: 3px;
+    border-bottom: 3px solid transparent;
+  }
+  label:hover span {
+    border-color: #0b172066;
+  }
+  :checked + span {
+    border-color: currentColor;
+  }
+  :focus-visible + span {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    padding: clamp(18px, 2.5vw, 40px);
+  }
+  .by {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  @media (max-width: 700px), (max-aspect-ratio: 1) {
+    header {
+      max-height: 1100px;
+    }
+    h1 img {
+      width: 100%;
+    }
+    .cable {
+      left: auto;
+      right: 3vw;
+      width: 178vw;
+      top: 46%;
+    }
+    .words {
+      max-width: none;
+    }
+  }
+</style>

@@ -10,6 +10,7 @@ import plug from './_media/plug.svg'
 import word from './_media/word.svg'
 import icon from './_media/icon.png'
 import share from './_media/share.jpg'
+import Top from '../_Top.astro'
 import thing from './_thing'
 import crocodile from './_media/crocodile.webp'
 import dog from './_media/dog.webp'
@@ -40,6 +41,7 @@ const animals = [
     />
   </head>
   <body data-brand="kabeltugg">
+    <Top />
     <main>
       <header>
         <h1><img src={word.src} alt="Kabeltugg" width="881" height="171" /></h1>
@@ -100,7 +102,7 @@ const animals = [
     grid-template-columns: auto 1fr;
     grid-template-rows: auto 1fr;
     gap: clamp(20px, 4svh, 48px) 8vw;
-    height: 100svh;
+    height: calc(100svh - var(--top));
     min-height: 520px;
     max-height: 1200px;
     padding: var(--pad) var(--pad) 0;

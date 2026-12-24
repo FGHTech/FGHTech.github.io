@@ -6,6 +6,7 @@ import { Image } from 'astro:assets'
 import Head from '../../../shared/Head.astro'
 import Fgh from '../../../shared/Fgh.astro'
 import Tin from './_Tin.astro'
+import Top from '../_Top.astro'
 import thing from './_thing'
 import word from './_media/word.svg'
 import icon from './_media/icon.png'
@@ -40,6 +41,7 @@ const scents = [
     />
   </head>
   <body data-brand="veriott">
+    <Top />
     <main>
       <header>
         <h1><img src={word.src} alt="Veriott" width={word.width} height={word.height} /></h1>
@@ -92,7 +94,7 @@ const scents = [
     justify-content: space-between;
     align-items: end;
     gap: 20px;
-    height: 100svh;
+    height: calc(100svh - var(--top));
     min-height: 520px;
     max-height: 1300px;
     overflow: hidden;

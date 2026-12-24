@@ -1,0 +1,80 @@
+---
+// How Norie looks on FGHTech's own pages. Point at it and a tip snaps on.
+import Tags from '../../../shared/Tags.astro'
+import Cable from './_Cable.astro'
+import thing from './_thing'
+import word from './_media/word.svg'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+---
+
+<a class="cover" href={href}>
+  <div class="cable"><Cable /></div>
+  <h2><img src={word.src} alt="Norie" width={word.width} height={word.height} loading="lazy" /></h2>
+  <div class="words">
+    <Tags tags={thing.tags} />
+    <p>{thing.line} {thing.from}–{thing.to}.</p>
+  </div>
+</a>
+
+<style>
+  .cover {
+    --pad: clamp(18px, 2.5vw, 40px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    min-height: 49.8vw;
+    padding: var(--pad);
+    background: #58a4d7;
+    color: #0b1720;
+    text-decoration: none;
+  }
+  .cable {
+    position: absolute;
+    top: 1.6vw;
+    left: 0;
+    width: 96vw;
+  }
+  .cover:hover .cable {
+    --lightning: 1;
+  }
+  h2,
+  .words {
+    position: relative;
+    margin: 0;
+  }
+  h2 img {
+    display: block;
+    width: 58vw;
+    height: auto;
+  }
+  p {
+    max-width: 24ch;
+    margin: clamp(10px, 1.2vw, 20px) 0 0;
+    font-size: clamp(18px, 2vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
+  }
+  @media (max-width: 700px) {
+    .cable {
+      position: relative;
+      top: auto;
+      order: 1;
+      width: 162vw;
+      margin: 5vw calc(var(--pad) * -1) 18px calc(96vw - 162vw - var(--pad));
+    }
+    h2 img {
+      width: 100%;
+    }
+    .words {
+      order: 2;
+    }
+  }
+</style>
