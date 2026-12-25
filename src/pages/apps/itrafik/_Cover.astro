@@ -1,0 +1,79 @@
+---
+// How iTRAFIK looks on FGHTech's own pages.
+import '@fontsource-variable/geist/wght.css'
+import { Image } from 'astro:assets'
+import car from './_media/car.webp'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+---
+
+<a class="cover" href={href}>
+  <Image src={car} alt="" widths={[1020]} />
+  <h2>iTRAFIK<span>.</span></h2>
+  <p>When’s my inspection?</p>
+</a>
+
+<style>
+  .cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(14px, 2vw, 34px);
+    height: clamp(600px, 64vw, 1200px);
+    overflow: hidden;
+    padding: clamp(18px, 2.5vw, 40px);
+    background: #2d6587;
+    color: #fff;
+    font-family: 'Geist Variable', sans-serif;
+    text-decoration: none;
+  }
+  .cover > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 100%;
+    transform-origin: 70% 100%;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cover:hover > :global(img) {
+    transform: scale(1.03);
+  }
+  h2,
+  p {
+    position: relative;
+    margin: 0;
+  }
+  h2 {
+    font-size: clamp(30px, 3.4vw, 60px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  h2 span {
+    color: #8fc3ff;
+  }
+  p {
+    max-width: 10ch;
+    font-size: clamp(min(64px, 15.4vw), 8.4vw, 156px);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.055em;
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
+  }
+  @media (max-width: 700px) {
+    .cover > :global(img) {
+      object-position: 80% 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover > :global(img) {
+      transition: none;
+    }
+  }
+</style>

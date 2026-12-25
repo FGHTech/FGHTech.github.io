@@ -16,7 +16,7 @@ FGHTech is black and white. Colour belongs to its things, and each thing is a si
 
 ```
 src/fghtech/                 FGHTech's own look: layout, the alphabet, icon, share picture
-src/shared/                  what all brands use: the page head, and the FGH mark that links home
+src/shared/                  what all brands use: the page head, the FGH mark that links home, and the card that links out
 src/shelf.ts                 finds the areas and things by looking at the folders
 src/pages/<area>/            an area, such as apps
 src/pages/<area>/<thing>/    a thing in it, such as gr-instant-sync, with everything it needs
@@ -26,17 +26,21 @@ Files and folders that start with `_` are parts, not pages.
 
 ### A new thing
 
-Make a folder in an area, for example `src/pages/companies/example/`:
+Make a folder in an area, for example `src/pages/brands/example/`:
 
-- `_thing.ts`: name, one line, colour and picture. With this it lights up its letter on the front page and appears on the area's page.
-- `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file.
+- `_thing.ts`: name, one line, colour, picture and `order`, its place on the front page. With this it lights up its letter on the front page and appears on the area's page.
+- `index.astro`: its page. Give it its own layout, with `src/shared/Head.astro` in the head and `data-brand="example"` on the body. Any other page is one more file. If the thing has a place of its own to go to, end the page with `src/shared/LinkCard.astro`.
 - `_Cover.astro` (optional): how it looks on FGHTech's own pages. Only use Astro's scoped styles here.
 
-Nothing outside the folder changes. To take the thing away, delete the folder.
+Nothing outside the folder changes. To take the thing away, delete the folder. A thing that should only be listed gets an `href` in its `_thing.ts` and no `index.astro`.
+
+### The archive
+
+What has ended goes in `src/pages/archive/`. It shows on the Archive page and leaves the front page. If its address is already out in the world, leave the folder where it is and set `archived: true` in its `_thing.ts` instead: that moves it to the archive without changing the address. The archive goes by the year in `from`, newest first, `to` is the year it ended, and `tags` say what each thing was. A thing with a page of its own there starts it with `_Top.astro`, which puts FGHTech's name at the top.
 
 ### A new area
 
-Make a folder with an `_area.ts`: name, what FGHTech does there, and its place in the row. The sentence shows on the front page at once. The area gets its page, and the sentence its link, when there is a thing in it. An area that wants its own look puts an `index.astro` in its folder.
+Make a folder with an `_area.ts`: its name and its place in the row. The name shows on the front page at once. It gets its page and its link when there is a thing in it. An area that wants its own look puts an `index.astro` in its folder.
 
 ## GR Instant Sync
 

@@ -2,25 +2,26 @@
 import Layout from '../fghtech/Layout.astro'
 import Alphabet from '../fghtech/Alphabet.astro'
 import { areas, things } from '../shelf'
+
+const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
 ---
 
-<Layout title="FGHTech" description="FGHTech owns companies, invests and builds apps.">
+<Layout title="FGHTech" description="FGHTech builds apps and brands." front>
   <main>
     <div class="first">
-      <h1>FGHTech</h1>
       <Alphabet />
       <ul>
         {
           areas.map((area) => (
             <li>
-              {area.things.length ? <a href={area.href}>{area.does}</a> : area.does}
+              {area.things.length ? <a href={area.href}>{area.name}</a> : area.name}
             </li>
           ))
         }
       </ul>
     </div>
-    {things.map(({ Cover, href }) => Cover && <Cover href={href} />)}
-    <p class="free">The rest of the alphabet is still free.</p>
+    {covers.map(({ Cover, href }) => Cover && <Cover href={href} />)}
+    <p class="last">We build apps and brands.</p>
   </main>
 </Layout>
 
@@ -28,15 +29,8 @@ import { areas, things } from '../shelf'
   .first {
     display: flex;
     flex-direction: column;
-    height: 100svh;
-    min-height: 400px;
-  }
-  h1 {
-    padding: calc(var(--gap) * 0.8) var(--gap);
-    font-size: 22px;
-    line-height: 1;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    height: calc(100svh - var(--name));
+    min-height: 340px;
   }
   ul {
     display: grid;
@@ -49,7 +43,7 @@ import { areas, things } from '../shelf'
     font-weight: 600;
     letter-spacing: -0.035em;
   }
-  .free {
+  .last {
     padding: clamp(64px, 9vw, 150px) var(--gap) clamp(40px, 6vw, 100px);
     max-width: 14ch;
     text-wrap: balance;

@@ -1,0 +1,76 @@
+---
+// How Momental looks on FGHTech's own pages.
+import '@fontsource/instrument-serif/400.css'
+import { Image } from 'astro:assets'
+import film from './_media/film.jpg'
+import logo from './_media/logo.svg'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+---
+
+<a class="cover" href={href}>
+  <Image src={film} alt="" widths={[854]} />
+  <h2><img src={logo.src} alt="Momental" width="519" height="126" loading="lazy" /></h2>
+  <p>Invoice without a company.</p>
+</a>
+
+<style>
+  .cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: clamp(560px, 62vw, 1100px);
+    overflow: hidden;
+    padding: clamp(18px, 2.5vw, 40px);
+    background: #002500;
+    color: #fff;
+    text-decoration: none;
+  }
+  .cover > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    /* The film has a strip of noise along its lower edge. */
+    height: 105%;
+    object-fit: cover;
+    object-position: 60% 50%;
+    filter: brightness(0.68);
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cover:hover > :global(img) {
+    transform: scale(1.03);
+  }
+  h2,
+  p {
+    position: relative;
+    margin: 0;
+  }
+  h2 img {
+    display: block;
+    width: clamp(210px, 27vw, 480px);
+    height: auto;
+    margin-left: -0.6vw;
+    filter: invert(1);
+  }
+  p {
+    max-width: 9ch;
+    font: 400 clamp(64px, 11vw, 200px) / 0.88 'Instrument Serif', serif;
+    letter-spacing: -0.03em;
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
+  }
+  @media (max-width: 700px) {
+    .cover {
+      height: 640px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover > :global(img) {
+      transition: none;
+    }
+  }
+</style>

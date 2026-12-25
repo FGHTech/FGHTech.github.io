@@ -1,0 +1,79 @@
+---
+// How Veriott looks on FGHTech's own pages. The ground is the colour of the wax.
+import Tags from '../../../shared/Tags.astro'
+import Tin from './_Tin.astro'
+import thing from './_thing'
+import word from './_media/word.svg'
+interface Props {
+  href: string
+}
+const { href } = Astro.props
+---
+
+<a class="cover" href={href}>
+  <div>
+    <Tags tags={thing.tags} />
+    <h2><img src={word.src} alt="Veriott" width={word.width} height={word.height} loading="lazy" /></h2>
+    <p>{thing.line} {thing.from}–{thing.to}.</p>
+  </div>
+  <div class="tin"><Tin sizes="(max-width: 700px) 40vw, 330px" /></div>
+</a>
+
+<style>
+  .cover {
+    position: relative;
+    display: flex;
+    align-items: end;
+    overflow: hidden;
+    min-height: clamp(400px, 46vw, 860px);
+    padding: clamp(28px, 3.4vw, 56px) clamp(18px, 2.5vw, 40px);
+    background: #e4e1da;
+    color: #111;
+    text-decoration: none;
+  }
+  h2 {
+    margin: 0;
+  }
+  h2 img {
+    display: block;
+    width: 52vw;
+    height: auto;
+  }
+  p {
+    max-width: 27ch;
+    margin: clamp(14px, 1.8vw, 30px) 0 0;
+    font-size: clamp(18px, 2vw, 32px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .tin {
+    position: absolute;
+    top: 50%;
+    right: 9vw;
+    width: min(17vw, 330px);
+    rotate: 14deg;
+    translate: 0 -50%;
+    --shut: 15%;
+  }
+  .cover:hover .tin {
+    --shut: 0%;
+  }
+  .cover:focus-visible {
+    outline-offset: -8px;
+  }
+  @media (max-width: 700px) {
+    .cover {
+      min-height: 0;
+      padding-top: 84vw;
+    }
+    h2 img {
+      width: 76vw;
+    }
+    .tin {
+      top: 30px;
+      right: 12vw;
+      width: 34vw;
+      translate: none;
+    }
+  }
+</style>

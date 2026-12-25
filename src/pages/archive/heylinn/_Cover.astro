@@ -1,0 +1,69 @@
+---
+// Heylinn is only listed: it has no page here, and its logo is not used.
+import LinkCard from '../../../shared/LinkCard.astro'
+import Tags from '../../../shared/Tags.astro'
+import thing from './_thing'
+// The figures are public: revenue as in the annual report for 2025, years as in the company register.
+// The picture heylinn.se has for shared links to its nail polish, cropped.
+import share from './_media/share.jpg'
+---
+
+<section>
+  <div>
+    <Tags tags={thing.tags} />
+    <h2>{thing.name}</h2>
+    <p>{thing.line} An earlier FGHTech project.</p>
+    <dl>
+      <div>
+        <dt>Our years</dt>
+        <dd>{thing.from}–{thing.to}</dd>
+      </div>
+      <div>
+        <dt>Revenue 2025</dt>
+        <dd>SEK 11.7 million</dd>
+      </div>
+    </dl>
+  </div>
+  <LinkCard href={thing.href} picture={share} title={thing.name} place="heylinn.se" lang="sv" />
+</section>
+
+<style>
+  section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 28px 40px;
+    padding: clamp(28px, 3.4vw, 56px) clamp(16px, 2vw, 28px);
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(44px, 8.5vw, 150px);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.05em;
+  }
+  p {
+    max-width: 34ch;
+    margin: 0.7em 0 0;
+    font-size: clamp(18px, 1.7vw, 26px);
+    line-height: 1.25;
+  }
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px clamp(28px, 4vw, 64px);
+    margin: clamp(22px, 2.4vw, 38px) 0 0;
+  }
+  dt {
+    color: var(--quiet);
+    font-size: 16px;
+  }
+  dd {
+    margin: 0;
+    font-size: clamp(24px, 2.6vw, 42px);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+</style>

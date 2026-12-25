@@ -1,0 +1,37 @@
+---
+// Two lashes make a pair of closed eyes. Turned over they are open: --open is 1 for shut and -1 for open.
+import { Image } from 'astro:assets'
+import lash from './_media/lash.webp'
+interface Props {
+  sizes: string
+}
+const { sizes } = Astro.props
+---
+
+<div class="lashes" aria-hidden="true">
+  <Image src={lash} alt="" widths={[400, 800]} {sizes} loading="eager" />
+  <Image src={lash} alt="" widths={[400, 800]} {sizes} loading="eager" />
+</div>
+
+<style>
+  .lashes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16%;
+  }
+  .lashes :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: scaleY(var(--open, 1));
+    transition: transform 0.22s ease-in-out;
+  }
+  .lashes :global(img:first-child) {
+    scale: -1 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lashes :global(img) {
+      transition: none;
+    }
+  }
+</style>

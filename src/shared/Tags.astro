@@ -1,0 +1,31 @@
+---
+// What a thing is, in small outlined tags. They take the colour and typeface of whatever they stand in.
+interface Props {
+  tags: string[]
+}
+const { tags } = Astro.props
+---
+
+<ul aria-label="Tags">
+  {tags.map((tag) => <li>{tag}</li>)}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 clamp(12px, 1.4vw, 22px);
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    padding: 0.3em 0.8em;
+    border: 1.5px solid currentColor;
+    border-radius: 99px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+</style>

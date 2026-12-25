@@ -1,0 +1,29 @@
+---
+// The charging cable of one animal, drawn in the measures of its picture. It
+// lies behind the animal and leaves at the back; the plug is in the picture.
+interface Props {
+  width: number
+  height: number
+  // The way of the cable, from inside the body and out of the picture.
+  way: string
+}
+const { width, height, way } = Astro.props
+---
+
+<svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+  <path d={way} stroke="#a9adb3" stroke-width="45"></path>
+  <path d={way} stroke="#eceef0" stroke-width="38" transform="translate(-1 -2)"></path>
+  <path d={way} stroke="#fff" stroke-width="18" transform="translate(-3 -7)"></path>
+</svg>
+
+<style>
+  svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    pointer-events: none;
+  }
+</style>

@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { area } = Astro.props
 ---
 
-<Layout title={`${area.name} – FGHTech`} description={`FGHTech ${area.does[0].toLowerCase()}${area.does.slice(1)}`}>
+<Layout title={`${area.name} – FGHTech`} description={`${area.name} from FGHTech: ${area.things.map((thing) => thing.name).join(', ')}.`}>
   <main>
     <h1>{area.name}</h1>
     {
