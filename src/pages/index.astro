@@ -1,6 +1,7 @@
 ---
 import Layout from '../fghtech/Layout.astro'
 import Alphabet from '../fghtech/Alphabet.astro'
+import Contact from '../fghtech/Contact.astro'
 import { areas, things } from '../shelf'
 
 const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
@@ -21,7 +22,10 @@ const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
       </ul>
     </div>
     {covers.map(({ Cover, href }) => Cover && <Cover href={href} />)}
-    <p class="last">We build apps and brands.</p>
+    <div class="last">
+      <p>We build apps and brands.</p>
+      <Contact />
+    </div>
   </main>
 </Layout>
 
@@ -44,10 +48,15 @@ const covers = things.toSorted((a, b) => (a.order ?? 99) - (b.order ?? 99))
     letter-spacing: -0.035em;
   }
   .last {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: clamp(56px, 8vw, 110px) var(--gap);
     padding: clamp(64px, 9vw, 150px) var(--gap) clamp(40px, 6vw, 100px);
-    max-width: 14ch;
+  }
+  .last p {
+    max-width: 8ch;
     text-wrap: balance;
-    font-size: clamp(44px, 8.5vw, 150px);
+    font-size: clamp(44px, 7.6vw, 140px);
     line-height: 0.94;
     font-weight: 600;
     letter-spacing: -0.05em;

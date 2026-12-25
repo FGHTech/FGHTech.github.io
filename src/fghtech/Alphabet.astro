@@ -1,5 +1,6 @@
 ---
-// The alphabet, with F, G and H wide open. A thing lights up the letter it starts with.
+// The alphabet, with F, G and H wide open. A thing that starts with one of the three fills it with its picture.
+// Any other thing is a narrow band where its letter would have been: its colour behind the name, faint above it.
 import { Image } from 'astro:assets'
 import { things } from '../shelf'
 
@@ -18,8 +19,8 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
         style={things[0] && `--color:${things[0].color};--on:${things[0].ink}`}
       >
         {things.map((thing) => (
-          <a href={thing.href} style={`background:${thing.color};color:${thing.ink}`}>
-            <Image src={thing.picture} alt="" widths={[800, 1200, 1800]} sizes="(max-aspect-ratio: 1) 270vw, 100vw" loading="eager" />
+          <a href={thing.href} style={`--color:${thing.color};color:${thing.ink}`}>
+            {big && <Image src={thing.picture} alt="" widths={[800, 1200, 1800]} sizes="(max-aspect-ratio: 1) 270vw, 70vw" loading="eager" />}
             <span>{thing.name}</span>
           </a>
         ))}
@@ -37,7 +38,8 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
 
 <style>
   .alphabet {
-    --w: clamp(40px, 5.6vw, 120px);
+    --w: clamp(28px, 5.2vw, 120px);
+    --band: clamp(24px, 2.2vw, 42px);
     display: flex;
     flex: 1;
     min-height: 0;
@@ -59,7 +61,7 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
     }
   }
   b {
-    font-size: 15px;
+    font-size: min(15px, 1.5vw);
     line-height: 1;
     font-weight: 600;
     text-align: center;
@@ -74,15 +76,24 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
     flex-grow: 15;
   }
   .lit:not(.big) {
-    flex-grow: 4;
+    flex: none;
+    width: var(--band);
     border: 0;
+    transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lit:not(.big) b {
+    display: none;
   }
   @media (hover: hover) {
     .letter:hover {
       flex-grow: 2.4;
     }
     .lit:not(.big):hover {
-      flex-grow: 9;
+      flex-grow: 0;
+      width: calc(var(--band) * 1.5);
+    }
+    .lit:not(.big):hover a::before {
+      opacity: 1;
     }
     .big:hover {
       flex-grow: 11;
@@ -98,6 +109,7 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
     min-height: 0;
     overflow: hidden;
     text-decoration: none;
+    background: var(--color);
   }
   a :global(img) {
     position: absolute;
@@ -119,28 +131,39 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
     height: var(--w);
     padding-inline: calc(var(--w) * 0.3);
     background: inherit;
-    font-size: clamp(18px, 1.9vw, 34px);
+    font-size: clamp(14px, 2vw, 34px);
+    white-space: nowrap;
     letter-spacing: -0.02em;
   }
+  .lit:not(.big) a {
+    background: none;
+  }
+  .lit:not(.big) a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color);
+    opacity: 0.22;
+    transition: opacity 0.3s;
+  }
   .lit:not(.big) a span {
+    right: 0;
+    bottom: -1px;
+    display: flex;
+    align-items: center;
     writing-mode: vertical-rl;
     rotate: 180deg;
-    padding: 14px 10px;
-    left: auto;
-    right: 0;
-    top: 0;
-    bottom: auto;
-    font-size: 20px;
-    background: inherit;
-  }
-  .lit:not(.big) b {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    padding: 10px;
-    font-size: 22px;
+    padding-block: 0;
+    padding-inline: 10px 14px;
+    font-size: clamp(14px, 1.25vw, 22px);
+    line-height: 1;
+    white-space: nowrap;
     background: var(--color);
-    color: var(--on);
+  }
+  @media (prefers-color-scheme: dark) {
+    .lit:not(.big) a::before {
+      opacity: 0.45;
+    }
   }
   a:focus-visible {
     outline-offset: -8px;
@@ -197,7 +220,7 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
   }
 
   /* On anything upright: A to E above, I to Z below, and the big three across the middle. */
-  @media (max-width: 700px), (max-aspect-ratio: 1) {
+  @media (max-width: 600px), (max-aspect-ratio: 1) {
     .alphabet {
       --w: clamp(26px, 8.2vw, 90px);
       display: grid;
@@ -227,15 +250,24 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
     }
     .big a span {
       font-size: clamp(12px, 4.1vw, 30px);
-      white-space: nowrap;
       padding-inline: 8px;
     }
-    .lit:not(.big) :is(a :global(img), a span) {
+    b {
+      font-size: 15px;
+    }
+    .lit:not(.big) {
+      width: auto;
+    }
+    .lit:not(.big) a {
+      background: var(--color);
+    }
+    .lit:not(.big) a span {
       display: none;
     }
     .lit:not(.big) b {
+      position: absolute;
       inset: 0;
-      padding: 0;
+      color: var(--on);
       display: grid;
       place-items: center;
       font-size: 17px;
@@ -245,6 +277,10 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
   @media (prefers-reduced-motion: reduce) {
     .letter {
       animation: none;
+    }
+    .letter,
+    .lit:not(.big),
+    .lit:not(.big) a::before {
       transition: none;
     }
   }
