@@ -6,6 +6,7 @@ import '@fontsource-variable/instrument-sans/wght.css'
 import Head from '../../../shared/Head.astro'
 import Fgh from '../../../shared/Fgh.astro'
 import LinkCard from '../../../shared/LinkCard.astro'
+import Chat from './_Chat.astro'
 import film from './_media/film.mp4?url'
 import still from './_media/film.jpg'
 import logo from './_media/logo.svg'
@@ -16,11 +17,10 @@ import share from './_media/share.jpg'
 import card from './_media/card.jpg'
 
 const included = [
-  ['Makes the invoice', 'You say what you did. You approve it, and it goes to your customer with your name at the top.'],
+  ['Makes the invoice', 'You tell the agent what you did. You approve it, and it goes to your customer with your name at the top.'],
   ['Watches the payment', 'And reminds your customer.'],
   ['Employs you for the job', 'So you need neither a company nor F-tax.'],
   ['Handles the taxes', 'Income tax, employer contributions and VAT go to the Swedish Tax Agency.'],
-  ['Insures you', 'For as long as the job lasts.'],
   ['Pays your salary', 'Normally 1–3 working days after your customer has paid.'],
 ]
 ---
@@ -30,7 +30,7 @@ const included = [
   <head>
     <Head
       title="Momental – Invoice without a company"
-      description="Momental lets freelancers in Sweden invoice without a company of their own. It handles the invoice, the tax and the salary."
+      description="Momental lets freelancers in Sweden invoice without a company of their own. Tell its agent what you did, and it makes the invoice."
       {share}
       shareAlt="Momental: Invoice without a company"
       {icon}
@@ -50,6 +50,14 @@ const included = [
         <button type="button" hidden>Pause the film</button>
       </header>
 
+      <section>
+        <div>
+          <h2>Say what you did, and the invoice is&nbsp;made.</h2>
+          <p>An agent writes the draft, asks for what is missing, works out your salary and answers when you wonder about taxes or payments. Nothing is sent until you approve&nbsp;it.</p>
+        </div>
+        <Chat />
+      </section>
+
       <article>
         <div class="spine" aria-hidden="true">
           <img src={mark.src} alt="" width="85" height="85" />
@@ -66,7 +74,7 @@ const included = [
               <dd>Your customer</dd>
             </div>
           </dl>
-          <h2>What Momental does for freelancers in Sweden</h2>
+          <h2 class="does">What Momental does for freelancers in Sweden</h2>
           <ul>
             {
               included.map(([what, how]) => (
@@ -147,8 +155,6 @@ const included = [
     min-height: 480px;
     max-height: 1300px;
     padding: var(--pad);
-    /* The sheet lies over the lower edge. */
-    padding-bottom: calc(var(--pad) + 130px);
     overflow: hidden;
     background: var(--green);
     color: #fff;
@@ -186,7 +192,7 @@ const included = [
   button {
     position: absolute;
     right: calc(var(--pad) - 10px);
-    bottom: calc(var(--pad) + 100px);
+    bottom: calc(var(--pad) - 10px);
     min-height: 44px;
     padding: 0 10px;
     border: 0;
@@ -198,6 +204,30 @@ const included = [
   }
   button:hover {
     text-decoration: underline;
+  }
+
+  section {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 560px);
+    gap: clamp(36px, 6vw, 110px);
+    align-items: center;
+    padding: clamp(64px, 9vw, 150px) max(var(--pad), 50vw - 900px);
+    /* The invoice lies over the lower edge. */
+    padding-bottom: calc(clamp(64px, 9vw, 150px) + 130px);
+    background: var(--green);
+    color: #fff;
+  }
+  section h2 {
+    max-width: 11ch;
+    font: 400 clamp(46px, 6.2vw, 96px) / 0.94 'Instrument Serif', serif;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  section p {
+    max-width: 38ch;
+    margin-top: 22px;
+    font-size: clamp(17px, 1.35vw, 20px);
+    color: #d5dbd2;
   }
 
   article {
@@ -244,7 +274,7 @@ const included = [
     margin: 0;
     font-weight: 600;
   }
-  h2 {
+  .does {
     margin-top: clamp(36px, 5vw, 72px);
     padding-bottom: 14px;
     border-bottom: 1px solid var(--ink);
@@ -303,6 +333,12 @@ const included = [
     display: flex;
     align-items: center;
     gap: 9px;
+  }
+  @media (max-width: 900px) {
+    section {
+      grid-template-columns: minmax(0, 560px);
+      justify-content: center;
+    }
   }
   @media (max-width: 700px) {
     article {
