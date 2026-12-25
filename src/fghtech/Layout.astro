@@ -38,7 +38,7 @@ const Name = front ? 'h1' : Fragment
     <slot />
     <footer>
       <Fgh size={22} label="FGHTech, front page" />
-      <p>FGHTech AB, Sweden</p>
+      <p>© {new Date().getFullYear()} FGHTech AB, Sweden</p>
     </footer>
   </body>
 </html>
@@ -88,6 +88,8 @@ const Name = front ? 'h1' : Fragment
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     padding: var(--gap);
+    font-size: 16px;
   }
 </style>
