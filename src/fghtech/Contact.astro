@@ -1,0 +1,116 @@
+---
+// The form at the bottom of the front page. Formspree mails what is written to FGHTech.
+// It works without a script. With one, the answer comes on this page, if Formspree allows it: reCAPTCHA has to be off
+// in the form's settings there. While it is on, the form goes on to Formspree's own page.
+const to = 'https://formspree.io/f/mznzbovm'
+---
+
+<form action={to} method="post" aria-labelledby="write">
+  <h2 id="write">Write to us</h2>
+  <label>Name <input name="name" autocomplete="name" required maxlength="255" /></label>
+  <label>Email <input name="email" type="email" autocomplete="email" required maxlength="255" /></label>
+  <label>Message <textarea name="message" rows="3" required></textarea></label>
+  {/* People don't see this one. Whoever fills it in is a robot, and Formspree throws it away. */}
+  <input class="trap" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <div>
+    <button>Send</button>
+    <p role="status"></p>
+  </div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[aria-labelledby="write"]')!
+  const button = form.querySelector('button')!
+  const status = form.querySelector('[role="status"]')!
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault()
+    if (button.getAttribute('aria-disabled') === 'true') return
+    button.setAttribute('aria-disabled', 'true')
+    status.textContent = 'Sending'
+    try {
+      const answer = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      if (answer.ok) form.reset()
+      else form.submit()
+      status.textContent = answer.ok ? 'Thank you. Your message is sent.' : ''
+    } catch {
+      status.textContent = 'It could not be sent. Please try again.'
+    }
+    button.removeAttribute('aria-disabled')
+  })
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: clamp(20px, 2vw, 30px);
+    width: 100%;
+    max-width: 640px;
+  }
+  h2 {
+    font-size: clamp(24px, 3vw, 52px);
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+  label {
+    display: grid;
+    font-size: 16px;
+    color: var(--quiet);
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 8px 0 10px;
+    border: 0;
+    border-bottom: 2px solid var(--ink);
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: clamp(19px, 1.5vw, 24px);
+  }
+  textarea {
+    display: block;
+    resize: none;
+    field-sizing: content;
+    min-height: 4.4em;
+  }
+  :is(input, textarea):focus-visible {
+    outline: 0;
+    box-shadow: 0 3px 0 var(--ink);
+  }
+  .trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    clip-path: inset(50%);
+  }
+  div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  button {
+    padding: 13px 30px 14px;
+    border: 0;
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button[aria-disabled='true'] {
+    opacity: 0.6;
+  }
+  @media (hover: hover) {
+    button:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+  }
+</style>

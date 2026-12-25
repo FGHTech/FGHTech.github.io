@@ -15,7 +15,7 @@ npm test        # types, build, links, and that no brand leaks into another
 FGHTech is black and white. Colour belongs to its things, and each thing is a site of its own.
 
 ```
-src/fghtech/                 FGHTech's own look: layout, the alphabet, icon, share picture
+src/fghtech/                 FGHTech's own look: layout, the alphabet, the contact form, icon, share picture
 src/shared/                  what all brands use: the page head, the FGH mark that links home, and the card that links out
 src/shelf.ts                 finds the areas and things by looking at the folders
 src/pages/<area>/            an area, such as apps
