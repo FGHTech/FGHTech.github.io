@@ -1,5 +1,6 @@
 ---
-// The alphabet, with F, G and H wide open. A thing lights up the letter it starts with.
+// F, G and H as big as the room allows, over the rest of the alphabet. A thing that starts with one of the three
+// fills it with its picture. Any other thing stands in the row by its name, where its letter would have been.
 import { Image } from 'astro:assets'
 import { things } from '../shelf'
 
@@ -19,7 +20,7 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
       >
         {things.map((thing) => (
           <a href={thing.href} style={`background:${thing.color};color:${thing.ink}`}>
-            <Image src={thing.picture} alt="" widths={[800, 1200, 1800]} sizes="(max-aspect-ratio: 1) 270vw, 100vw" loading="eager" />
+            {big && <Image src={thing.picture} alt="" widths={[800, 1200, 1800]} sizes="(max-aspect-ratio: 1) 270vw, 70vw" loading="eager" />}
             <span>{thing.name}</span>
           </a>
         ))}
@@ -38,57 +39,62 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
 <style>
   .alphabet {
     --w: clamp(40px, 5.6vw, 120px);
+    --row: clamp(44px, 3.4vw, 58px);
     display: flex;
     flex: 1;
+    flex-wrap: wrap;
+    align-content: space-between;
     min-height: 0;
     padding-inline: var(--gap);
   }
   .letter {
     position: relative;
-    flex: 1 1 0;
+    order: 1;
+    flex: 1 1 2%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    border-left: 1px solid var(--line);
-    transition: flex-grow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-    animation: open 0.9s cubic-bezier(0.7, 0, 0.15, 1) backwards;
-  }
-  @keyframes open {
-    from {
-      flex-grow: 3;
-    }
+    justify-content: center;
+    height: var(--row);
   }
   b {
-    font-size: 15px;
+    font-size: clamp(14px, 1.25vw, 20px);
     line-height: 1;
     font-weight: 600;
     text-align: center;
     color: var(--quiet);
   }
-  .big {
-    flex-grow: 9;
-    border: 0;
-    margin-inline: calc(var(--gap) / 2);
-  }
-  .big.lit {
-    flex-grow: 15;
-  }
   .lit:not(.big) {
-    flex-grow: 4;
-    border: 0;
+    flex: none;
+  }
+  .lit:not(.big) b {
+    display: none;
+  }
+  .big {
+    order: 0;
+    height: calc(100% - var(--row) - 12px);
+    animation: rise 0.9s cubic-bezier(0.7, 0, 0.15, 1) backwards;
+  }
+  /* The three leave less over than a letter needs, so the row starts on a line of its own. */
+  .F,
+  .H {
+    flex: 9 1 calc((100% - 2 * var(--gap)) * 0.279);
+  }
+  .G {
+    flex: 14 1 calc((100% - 2 * var(--gap)) * 0.44);
+    margin-inline: var(--gap);
+    animation-delay: 0.08s;
+  }
+  .H {
+    animation-delay: 0.16s;
+  }
+  @keyframes rise {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
   }
   @media (hover: hover) {
-    .letter:hover {
-      flex-grow: 2.4;
-    }
-    .lit:not(.big):hover {
-      flex-grow: 9;
-    }
-    .big:hover {
-      flex-grow: 11;
-    }
-    .big.lit:hover {
-      flex-grow: 19;
+    .lit:not(.big) a:hover {
+      text-decoration: underline;
     }
   }
 
@@ -122,25 +128,16 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
     font-size: clamp(18px, 1.9vw, 34px);
     letter-spacing: -0.02em;
   }
-  .lit:not(.big) a span {
-    writing-mode: vertical-rl;
-    rotate: 180deg;
-    padding: 14px 10px;
-    left: auto;
-    right: 0;
-    top: 0;
-    bottom: auto;
-    font-size: 20px;
-    background: inherit;
+  .lit:not(.big) a {
+    display: flex;
+    align-items: center;
+    padding-inline: clamp(9px, 0.9vw, 16px);
   }
-  .lit:not(.big) b {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    padding: 10px;
-    font-size: 22px;
-    background: var(--color);
-    color: var(--on);
+  .lit:not(.big) a span {
+    position: static;
+    font-size: clamp(15px, 1.4vw, 23px);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
   }
   a:focus-visible {
     outline-offset: -8px;
@@ -197,7 +194,7 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
   }
 
   /* On anything upright: A to E above, I to Z below, and the big three across the middle. */
-  @media (max-width: 700px), (max-aspect-ratio: 1) {
+  @media (max-aspect-ratio: 1) {
     .alphabet {
       --w: clamp(26px, 8.2vw, 90px);
       display: grid;
@@ -206,16 +203,15 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
       row-gap: 8px;
     }
     .letter {
+      order: 0;
       grid-column: span 5;
-      justify-content: center;
-      border: 0;
+      height: auto;
       border-top: 1px solid var(--line);
     }
     .A, .B, .C, .D, .E {
       grid-column: span 9;
     }
     .big {
-      margin-inline: 0;
       border: 0;
     }
     .F, .H {
@@ -230,22 +226,22 @@ const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
       white-space: nowrap;
       padding-inline: 8px;
     }
-    .lit:not(.big) :is(a :global(img), a span) {
+    .lit:not(.big)  a span {
       display: none;
     }
     .lit:not(.big) b {
+      position: absolute;
       inset: 0;
-      padding: 0;
       display: grid;
       place-items: center;
       font-size: 17px;
+      color: var(--on);
       pointer-events: none;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     .letter {
       animation: none;
-      transition: none;
     }
   }
 </style>
