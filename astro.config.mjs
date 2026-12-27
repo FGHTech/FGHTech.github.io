@@ -7,5 +7,5 @@ export default defineConfig({
   trailingSlash: 'always',
   // Scoped styles carry an attribute; scripts/check.mjs uses it to see that no brand leaks into another.
   scopedStyleStrategy: 'attribute',
-  integrations: [sitemap({ filter: (page) => !page.includes('/policies/') })],
+  integrations: [sitemap({ filter: (page) => !/\/(policies|grinstant)\//.test(page) })],
 })

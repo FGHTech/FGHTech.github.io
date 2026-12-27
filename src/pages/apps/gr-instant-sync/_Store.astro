@@ -1,9 +1,14 @@
 ---
 // The way to the App Store, or the news that it is on its way. See _settings.ts.
 import { appStore } from './_settings'
+
+interface Props {
+  href?: string
+}
+const { href = appStore } = Astro.props
 ---
 
-{appStore ? <a href={appStore}>Get it in the App Store</a> : <p>Coming to the App Store</p>}
+{href ? <a {href}>Get it in the App Store</a> : <p>Coming to the App Store</p>}
 
 <style>
   a,

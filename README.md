@@ -48,7 +48,8 @@ Everything is in `src/pages/apps/gr-instant-sync/`.
 
 | To change | Do this |
 | --- | --- |
-| The app is in the App Store | Fill in `appStore` in `_settings.ts`. Every "Coming to the App Store" becomes a link |
+| Links to the App Store | `_settings.ts`. `provider` is what lets App Store Connect tell the campaigns apart |
+| The short links to share | `links` in `_settings.ts`. `/apps/grinstant/r/` is for Reddit. The page itself is `src/pages/apps/grinstant/[link].astro` |
 | The film | Put `film.mp4` and `film.jpg` (its first picture) in `_media/`, and turn on `film` in `_settings.ts`. Keep it under about 10 MB |
 | Store pictures | Put them in `_media/store/`. They show in the order of their names |
 | Photos | Swap files in `_media/photos/`. The big ones are picked by name in `index.astro` |

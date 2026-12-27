@@ -1,6 +1,7 @@
 ---
 // The same text as https://fghtech.com/gr-instant-sync-support/privacy.html. When one changes, so must the other.
 import Text from './_Text.astro'
+import { visits } from './_settings'
 ---
 
 <Text title="Privacy – GR Instant Sync" heading="Privacy" description="GR Instant Sync collects no data. It has no accounts, no ads, no analytics and no server.">
@@ -33,6 +34,18 @@ import Text from './_Text.astro'
 
   <h2>Support</h2>
   <p>What you write in a GitHub issue is public and falls under GitHub’s privacy statement.</p>
+
+  {
+    visits && (
+      <>
+        <h2>This website</h2>
+        <p>
+          The short pages that lead to the App Store count visits with Cloudflare Web Analytics, without cookies. Apple
+          tells us, in total and never by person, how many come to the App Store from each kind of link.
+        </p>
+      </>
+    )
+  }
 
   <h2>Changes</h2>
   <p>If this changes, the new text appears here with a new date.</p>
