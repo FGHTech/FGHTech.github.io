@@ -7,7 +7,7 @@ const app = 'https://apps.apple.com/app/apple-store/id6851409109'
  * Campaigns, +). It is part of every such link, so it is no secret. Until it is here, the links work but Apple can't
  * tell where people came from.
  */
-const provider = ''
+const provider = '129182558'
 
 /** The address in the App Store. App Store Connect counts what comes of it under the name of the campaign. */
 export const store = (campaign: string) => (provider ? `${app}?pt=${provider}&ct=${campaign}&mt=8` : app)
