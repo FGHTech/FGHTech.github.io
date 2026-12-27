@@ -11,8 +11,9 @@ interface Props {
   title: string
   description: string
   themeColor?: string | { light: string; dark: string }
+  noindex?: boolean
 }
-const { title, description, themeColor = '#df4730' } = Astro.props
+const { title, description, themeColor = '#df4730', noindex } = Astro.props
 const home = '/apps/gr-instant-sync/'
 ---
 
@@ -26,6 +27,7 @@ const home = '/apps/gr-instant-sync/'
       {share}
       shareAlt="GR Instant Sync, and the camera it is made for, on red"
       {icon}
+      {noindex}
       siteName="GR Instant Sync"
     />
   </head>

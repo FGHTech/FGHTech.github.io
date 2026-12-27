@@ -1,0 +1,86 @@
+---
+// A short page for links shared elsewhere: what the app does, what it doesn't, and the way to the App Store.
+// Each letter in links (../gr-instant-sync/_settings.ts) is an address of its own, so App Store Connect can tell them apart.
+import { Image } from 'astro:assets'
+import Layout from '../gr-instant-sync/_Layout.astro'
+import Store from '../gr-instant-sync/_Store.astro'
+import icon from '../gr-instant-sync/_media/icon.png'
+import camera from './_media/1-camera.png'
+import downloading from './_media/2-downloading.png'
+import { links, store, visits } from '../gr-instant-sync/_settings'
+
+export const getStaticPaths = () => Object.entries(links).map(([link, campaign]) => ({ params: { link }, props: { campaign } }))
+const { campaign } = Astro.props
+---
+
+<Layout
+  title="GR Instant Sync"
+  description="Brings your latest photos from a Ricoh GR IV to your iPhone. One button. 50 photos free, then pay once."
+  themeColor="#f2efea"
+  noindex
+>
+  <main>
+    <div class="words">
+      <Image src={icon} alt="" width={88} height={88} loading="eager" />
+      <h1>GR Instant Sync</h1>
+      <p class="line">Your latest photos, from the Ricoh GR&nbsp;IV to the iPhone. One&nbsp;button.</p>
+      <Store href={store(campaign)} />
+      <p>50 photos free. Then pay once. No&nbsp;subscription, no&nbsp;account.</p>
+      <p>GR&nbsp;IV only, iOS&nbsp;26 or later. No live view and no location tagging.</p>
+    </div>
+    <div class="shots">
+      <Image src={camera} alt="The app with a GR IV connected, and one button to download the latest photos" widths={[300, 600, 900]} sizes="(max-width: 800px) 44vw, 300px" loading="eager" />
+      <Image src={downloading} alt="The app while it downloads photos" widths={[300, 600, 900]} sizes="(max-width: 800px) 44vw, 300px" loading="eager" />
+    </div>
+  </main>
+  {visits && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: visits })} />}
+</Layout>
+
+<style>
+  main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(36px, 6vw, 96px);
+    padding: clamp(36px, 7vw, 96px) var(--pad);
+    background: var(--white);
+    color: var(--black);
+  }
+  .words {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+    width: min(460px, 100%);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .words > :global(img) {
+    border-radius: 20px;
+  }
+  .words > :global(a:hover) {
+    background: var(--red);
+    color: var(--black);
+  }
+  h1 {
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+  }
+  .line {
+    font-size: 23px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .shots {
+    display: flex;
+    gap: 14px;
+    width: min(614px, 100%);
+  }
+  .shots :global(img) {
+    flex: 1;
+    width: 0;
+    height: auto;
+    border-radius: clamp(16px, 3vw, 32px);
+  }
+</style>

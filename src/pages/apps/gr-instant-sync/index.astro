@@ -42,7 +42,10 @@ const drop = Math.round(count * 0.55)
           </div>
           <h1>GR Instant Sync</h1>
           <p>Your latest photos, from the GR&nbsp;IV to the iPhone. One button.</p>
-          <div class="store"><Store /></div>
+          <div class="store">
+            <Store />
+            <small>50 photos free. Then pay once.</small>
+          </div>
           <div class="camera" data-frames={JSON.stringify(frames.map((frame) => frame.src))}>
             <Image
               src={turn[0]}
@@ -124,7 +127,11 @@ const drop = Math.round(count * 0.55)
     </section>
 
     <section class="end">
-      <p>For the Ricoh GR&nbsp;IV and&nbsp;the&nbsp;iPhone.</p>
+      <div class="get">
+        <p>For the Ricoh GR&nbsp;IV and&nbsp;the&nbsp;iPhone.</p>
+        <Store />
+        <small>50 photos free. No&nbsp;subscription, no&nbsp;account. iOS&nbsp;26 or later.</small>
+      </div>
       <LinkCard href={appStore} picture={share} title="GR Instant Sync" place={appStore ? 'apps.apple.com' : 'Coming to the App Store'} />
     </section>
   </main>
@@ -168,7 +175,7 @@ const drop = Math.round(count * 0.55)
   }
 
   // The camera turns its back, and its display becomes the screen.
-  const stage = $('.stage'), camera = $('.camera'), speed = $('.speed')
+  const stage = $('.stage'), camera = $('.camera'), speed = $('.speed'), store = $('.store')
   const context = camera.querySelector('canvas')!.getContext('2d')!
   const frames: HTMLImageElement[] = []
   const ease = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t) }
@@ -198,6 +205,8 @@ const drop = Math.round(count * 0.55)
     camera.style.transform = `translate(${x}px,${y}px) scale(${scale})`
     stage.style.setProperty('--away', String(ease(p / 0.26)))
     stage.style.setProperty('--photo', String(ease((p - 0.38) / 0.08)))
+    // Faded away by now, so it can't be tapped by mistake.
+    store.inert = p > 0.12
     const there = p > 0.83
     speed.dataset.there = String(there)
     speed.inert = !there
@@ -308,6 +317,16 @@ const drop = Math.round(count * 0.55)
   .store {
     z-index: 3;
     right: var(--pad);
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+  }
+  .store small,
+  .get small {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
   .store :global(p) {
     min-height: 0;
@@ -633,17 +652,28 @@ const drop = Math.round(count * 0.55)
     white-space: normal;
   }
 
+  .get {
+    display: grid;
+    justify-items: start;
+    gap: 18px;
+  }
+  .get > :global(a:hover) {
+    background: var(--red);
+    color: var(--black);
+  }
+
   @media (max-width: 700px), (max-aspect-ratio: 1) {
     h1 {
-      bottom: calc(var(--pad) + max(108px, 15vw));
+      bottom: calc(var(--pad) + max(166px, 86px + 11vw));
       font-size: min(25vw, 14.5svh);
     }
     .hero > p {
-      bottom: calc(var(--pad) + 40px);
+      bottom: calc(var(--pad) + 102px);
     }
     .store {
       right: auto;
       left: var(--pad);
+      justify-items: start;
     }
     .camera {
       width: min(122vw, 62svh);
@@ -663,6 +693,19 @@ const drop = Math.round(count * 0.55)
     }
     .back {
       grid-template-columns: 1fr;
+    }
+  }
+
+  /* A small iPhone, with Safari's bars in the way. */
+  @media (max-width: 700px) and (max-height: 640px) and (orientation: portrait) {
+    h1 {
+      font-size: 11.5svh;
+    }
+    .camera {
+      width: 50svh;
+      left: auto;
+      right: -2vw;
+      top: 6svh;
     }
   }
 </style>
