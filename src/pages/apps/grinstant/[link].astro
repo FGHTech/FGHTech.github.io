@@ -21,7 +21,7 @@ const { campaign } = Astro.props
 >
   <main>
     <div class="words">
-      <Image src={icon} alt="" width={88} height={88} loading="eager" />
+      <Image src={icon} alt="" width={88} height={88} densities={[1, 2, 3]} quality={95} loading="eager" />
       <h1>GR Instant Sync</h1>
       <p class="line">Your latest photos, from the Ricoh GR&nbsp;IV to the iPhone. One&nbsp;button.</p>
       <Store href={store(campaign)} />
